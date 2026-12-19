@@ -1,0 +1,78 @@
+:root { --site-credit-height: 44px; }
+
+.site-credit {
+  display: grid;
+  gap: 2px;
+  align-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 5px 12px max(5px, env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 1px solid #b7d3c9;
+  background: #edf6f2;
+  color: #3c6257;
+  text-align: center;
+  font: .69rem/1.25 "Segoe UI", system-ui, sans-serif;
+}
+.site-credit p { margin: 0; }
+.site-credit-institutions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 8px;
+}
+.site-credit-institutions a {
+  color: #195344;
+  font-weight: 700;
+  text-decoration: none;
+}
+.site-credit-institutions a:hover { text-decoration: underline; }
+.site-credit-divider {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #6a9b8b;
+}
+
+body:has(#inicio:not([hidden])),
+body:has(#desarrollo:not([hidden])),
+body:has(#presentacion:not([hidden])) {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+body:has(#inicio:not([hidden])) { height: 100dvh; }
+#inicio.thesis-cover { min-height: min(610px, max(0px, calc(100dvh - 122px - var(--site-credit-height)))); }
+
+/* Los visores inmersivos reservan solo el alto real del pie. */
+body:has(#germinacion.germ-full-window) > .site-credit,
+body:has(#growthLayout.growth-window) > .site-credit {
+  position: fixed;
+  z-index: 3001;
+  inset: auto 0 0;
+}
+#germinacion.germ-full-window:not(:fullscreen),
+#growthLayout.growth-window:not(:fullscreen) {
+  height: calc(100dvh - var(--site-credit-height));
+  bottom: auto;
+}
+#germinacion:fullscreen { padding-bottom: calc(var(--site-credit-height) + 5px) !important; }
+#growthLayout:fullscreen { padding-bottom: calc(var(--site-credit-height) + 5px); }
+:is(#germinacion, #growthLayout):fullscreen > .site-credit {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+}
+
+body:has(.encabezado-foto) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+body:has(.encabezado-foto) > .site-credit { margin-top: auto; }
+body.graph-screen:has(> .site-credit) .wrap { height: calc(100dvh - var(--site-credit-height)); }
+body:not(.embedded):has(#curveSoilTabs) > .site-credit { flex: none; }
+
+@media (max-width: 580px) {
+  .site-credit { padding-inline: 5px; font-size: .62rem; }
+  .site-credit-institutions { column-gap: 5px; }
+}

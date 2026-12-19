@@ -1,0 +1,428 @@
+/* Tago stays outside the lab layout; no backdrop, scroll lock or modal focus. */
+.tago-guide{
+  --tg-bg:#fbfdfc;--tg-ink:#163a39;--tg-muted:#4c6464;--tg-line:#cbded9;
+  --tg-tint:#e9f4ef;--tg-active:#256451;--tg-emphasis:#fff;
+  --tg-edge:clamp(12px,2.4vw,25px);--tg-gap:12px;
+  position:fixed;z-index:10010;inset-inline-end:var(--tg-edge);
+  bottom:calc(var(--tg-edge) + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;align-items:flex-end;gap:var(--tg-gap);
+  max-width:calc(100vw - var(--tg-edge) * 2);color:var(--tg-ink);font-family:inherit;
+  pointer-events:none;
+}
+.tago-guide[data-side="left"]{inset-inline-start:var(--tg-edge);inset-inline-end:auto;align-items:flex-start}
+.tago-guide > * {pointer-events:auto}
+.tago-guide[hidden],.tago-guide [hidden]{display:none!important}
+html[data-theme="dark"] .tago-guide{--tg-bg:#14272c;--tg-ink:#e8f4ee;--tg-muted:#b5cdc4;--tg-line:#365259;--tg-tint:#203b3b;--tg-active:#a9e1c5;--tg-emphasis:#14272c}
+.tago-guide button{font:inherit;cursor:pointer;color:inherit}
+.tago-guide button:focus-visible,.tago-guide a:focus-visible{outline:2px solid var(--tg-active);outline-offset:3px}
+.tago-guide .tago-guide-launch{display:flex;align-items:center;gap:10px;border:1px solid var(--tg-line);border-radius:999px;padding:5px 13px 5px 5px;background:var(--tg-bg);color:var(--tg-ink);box-shadow:0 8px 24px #132d3133;min-height:52px;text-align:left}
+.tago-guide .tago-guide-launch:hover{background:var(--tg-tint)}
+.tago-guide-launch strong{display:block;font-size:.92rem;line-height:1.1}
+.tago-guide-launch small{font-size:.67rem;color:var(--tg-muted);display:block;margin-top:2px}
+.tago-guide-portrait-wrap{position:relative;flex:none;display:inline-flex}
+.tago-guide-portrait{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;display:block;background:#a7c6b3;color:#184d3b}
+.tago-guide-portrait > svg{width:100%;height:100%;display:block}
+.tago-guide-art{position:absolute;width:100%;height:100%;inset:0;display:none;background-size:200% 200%;background-position:100% 100%;background-repeat:no-repeat}
+.tago-guide[data-art="photo"] .tago-guide-art{display:block;background-image:url("../proteccion-vegetal/imagenes/terapeutica.png");background-size:550.833% 220.278%;background-position:90.02% .924%}
+.tago-guide-dot{position:absolute;inset:auto -2px -1px auto;min-width:18px;height:18px;display:grid;place-items:center;border:2px solid var(--tg-bg);background:#20554c;color:#fff;border-radius:10px;font-size:.65rem;font-weight:800;line-height:1}
+.tago-guide[data-tone="wait"] .tago-guide-dot{background:#2d5f86;animation:tago-guide-pulse 1.6s ease-in-out 3}
+.tago-guide[data-tone="success"] .tago-guide-dot{background:#21704b}
+.tago-guide[data-tone="attention"] .tago-guide-dot{background:#86511c}
+@keyframes tago-guide-pulse{50%{transform:scale(1.14)}}
+.tago-guide-card{background:var(--tg-bg);border:1px solid var(--tg-line);border-radius:17px;box-shadow:0 16px 40px #091b2440;width:min(360px,calc(100vw - var(--tg-edge) * 2));max-height:min(610px,calc(100dvh - 115px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;box-sizing:border-box}
+.tago-guide-header{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--tg-line);padding:12px 13px;background:var(--tg-tint)}
+.tago-guide-header .tago-guide-portrait{width:52px;height:52px}
+.tago-guide-headcopy{flex:1;min-width:0}
+.tago-guide-headcopy h2{font-size:1rem;line-height:1;margin:0 0 5px;color:var(--tg-ink)}
+.tago-guide-headcopy p{font-size:.7rem;line-height:1.3;margin:0;color:var(--tg-muted)}
+.tago-guide .tago-guide-icon-btn{min-width:34px;min-height:34px;display:grid;place-items:center;border:1px solid var(--tg-line);border-radius:9px;background:var(--tg-bg)}
+.tago-guide-icon-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tago-guide-inner{padding:12px 14px 14px}
+.tago-guide-steps{display:flex;justify-content:space-between;gap:5px;margin-bottom:12px}
+.tago-guide .tago-guide-step{display:flex;align-items:center;justify-content:center;gap:4px;flex:1;border:1px solid var(--tg-line);border-radius:8px;background:transparent;padding:6px 3px;min-height:32px;font-size:.65rem;font-weight:650;white-space:nowrap}
+.tago-guide .tago-guide-step[aria-current="step"]{color:var(--tg-emphasis);background:var(--tg-active);border-color:var(--tg-active)}
+.tago-guide .tago-guide-step:not([aria-current="step"]):hover{background:var(--tg-tint)}
+.tago-guide-current{margin:0 0 10px;padding:8px 10px;border-radius:0 8px 8px 0;border-inline-start:3px solid var(--tg-active);background:var(--tg-tint)}
+.tago-guide[data-tone="attention"] .tago-guide-current{border-inline-start-color:#bd8033}
+.tago-guide-current strong{font-size:.82rem;display:block}
+.tago-guide-current p,.tago-guide-inner dd,.tago-guide-focus p{font-size:.77rem;line-height:1.4;margin:3px 0 0;color:var(--tg-muted)}
+.tago-guide-lesson{margin:0}
+.tago-guide-lesson h3{margin:0 0 6px;font-size:.92rem}
+.tago-guide-lesson dl{margin:0}
+.tago-guide-lesson dt{font-weight:700;font-size:.71rem;margin-top:7px}
+.tago-guide-lesson dd{margin-inline-start:0}
+.tago-guide-focus{margin-top:9px;border-top:1px dashed var(--tg-line);padding-top:7px}
+.tago-guide-focus b,.tago-guide-reference{font-size:.68rem;color:var(--tg-muted)}
+.tago-guide-footer{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.tago-guide .tago-guide-action,.tago-guide .tago-guide-follow{min-height:36px;padding:6px 9px;border-radius:8px;border:1px solid var(--tg-line);font-weight:650;font-size:.72rem;background:var(--tg-bg)}
+.tago-guide .tago-guide-action{background:var(--tg-active);color:var(--tg-emphasis);border-color:var(--tg-active)}
+.tago-guide-reference{display:inline-block;margin-top:10px;text-underline-offset:2px}
+@media(max-width:480px){
+  .tago-guide-card{max-height:min(510px,calc(100dvh - 90px))}
+  .tago-guide .tago-guide-launch{min-height:46px;padding:4px 9px 4px 4px}
+  .tago-guide-launch .tago-guide-portrait{width:39px;height:39px}
+  .tago-guide-launch small{display:none}
+}
+@media(prefers-reduced-motion:reduce){.tago-guide[data-tone="wait"] .tago-guide-dot{animation:none}}
+.tago-guide[data-art="photo"] .tago-guide-art{transition:transform .2s ease}
+.tago-guide[data-tone="success"] .tago-guide-art{transform:scale(1.04)}
+.tago-guide[data-tone="attention"] .tago-guide-art{transform:scale(1.035) translateY(1%)}
+@media(prefers-reduced-motion:reduce){.tago-guide[data-art="photo"] .tago-guide-art{transition:none}}
+
+/* Full-body Tago: authentic cover portrait + an articulated field outfit. */
+.tago-guide{--tago-actor-width:94px;--tago-actor-size:calc(var(--tago-actor-width) * 1.6);--tago-balloon-gap:12px;--tago-tail-from-edge:calc(var(--tago-actor-width) / 2 + 8px)}
+.tago-guide[data-open="true"]{--tago-actor-width:120px}
+.tago-guide-balloon{position:relative;isolation:isolate;pointer-events:auto}
+.tago-guide-balloon::after{content:"";position:absolute;z-index:-1;inset-inline-end:var(--tago-tail-from-edge);bottom:-7px;width:15px;height:15px;transform:rotate(45deg);background:var(--tg-bg);border:1px solid var(--tg-line);pointer-events:none}
+.tago-guide[data-side="left"] .tago-guide-balloon::after{inset-inline-start:var(--tago-tail-from-edge);inset-inline-end:auto}
+.tago-guide .tago-guide-card{max-height:min(590px,calc(100dvh - var(--tago-actor-size) - var(--tg-edge) * 2 - 60px));position:relative;border-radius:20px 20px 13px 20px}
+.tago-guide[data-side="left"] .tago-guide-card{border-radius:20px 20px 20px 13px}
+.tago-guide-stage{display:flex;align-items:center;gap:5px;flex-direction:row;pointer-events:none;position:relative}
+.tago-guide[data-side="left"] .tago-guide-stage{flex-direction:row-reverse}
+.tago-guide .tago-guide-launch{position:relative;display:grid;justify-items:center;gap:1px;padding:0 4px 2px;border:0;border-radius:18px;background:transparent;box-shadow:none;min-height:unset;pointer-events:auto;touch-action:manipulation}
+.tago-guide .tago-guide-launch:hover,.tago-guide .tago-guide-launch:focus-visible{background:var(--tg-tint)}
+.tago-guide-name{border-radius:999px;background:var(--tg-bg);border:1px solid var(--tg-line);box-shadow:0 3px 8px #132d312b;padding:2px 9px;font-weight:750;font-size:.72rem;line-height:1.45;color:var(--tg-ink)}
+.tago-guide-name i{font-size:.67rem;font-style:normal;color:var(--tg-active)}
+.tago-guide-mini-speech{position:relative;font-size:.72rem;font-weight:650;line-height:1.3;padding:8px 10px;color:var(--tg-ink);border:1px solid var(--tg-line);background:var(--tg-bg);border-radius:12px;box-shadow:0 2px 9px #162d2d20;max-width:min(164px, calc(100vw - 160px));transform:translateY(-22px);pointer-events:none}
+.tago-guide-mini-speech::before{content:"";position:absolute;top:48%;right:-5px;width:8px;height:8px;transform:rotate(-45deg);border-right:1px solid var(--tg-line);border-bottom:1px solid var(--tg-line);background:var(--tg-bg)}
+.tago-guide[data-side="left"] .tago-guide-mini-speech::before{right:auto;left:-5px;transform:rotate(135deg)}
+.tago-guide-current{border-radius:0 10px 10px 0}
+.tago-guide-aside{margin:-3px 0 9px;font-size:.75rem;color:var(--tg-active);font-weight:650}
+.tago-actor-scene{display:block;pointer-events:none}
+.tago-actor{position:relative;display:block;width:var(--tago-actor-width);aspect-ratio:140/224;flex:none;isolation:isolate;transform-origin:50% 97%;animation:tago-rig-idle 5s ease-in-out infinite}
+.tago-actor-body{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tago-actor-head{position:absolute;z-index:1;left:32.5%;top:1.15%;width:35%;height:28%;overflow:hidden;border-radius:42% 43% 45% 45% / 30% 30% 37% 37%;background-repeat:no-repeat;background-color:#82986e;transform-origin:50% 92%;pointer-events:none}
+.tago-actor-head-fallback{display:block;width:100%;height:100%}
+.tago-guide[data-art="photo"] .tago-actor-head{background-image:url('../proteccion-vegetal/imagenes/terapeutica.png');background-size:683.79% 222.13%;background-position:88.07% .69%}
+.tago-guide[data-art="photo"] .tago-actor-head-fallback{visibility:hidden}
+.tago-rig-arm-left{transform-origin:41px 76px}.tago-rig-arm-right{transform-origin:100px 76px}.tago-rig-upper{transform-origin:70px 140px}
+.tago-rig-elbow-left{transform-origin:27px 104px}.tago-rig-elbow-right{transform-origin:113px 104px}
+.tago-guide[data-tone="wait"] .tago-actor-head,.tago-actor[data-gesture="think"] .tago-actor-head{animation:tago-rig-think 2.1s ease-in-out 1}
+.tago-guide[data-tone="wait"] .tago-rig-upper{animation:tago-rig-breathe 2.5s ease-in-out infinite}
+.tago-actor[data-gesture="wave"] .tago-rig-arm-right{animation:tago-rig-wave 1.85s ease-in-out 1 both}
+.tago-actor[data-gesture="wave"] .tago-rig-elbow-right{animation:tago-rig-elbow-wave 1.85s ease-in-out 1 both}
+.tago-actor[data-gesture="point"] .tago-rig-arm-left{animation:tago-rig-point 2.14s ease-in-out 1 both}
+.tago-actor[data-gesture="point"] .tago-rig-elbow-left{animation:tago-rig-elbow-point 2.14s ease-in-out 1 both}
+.tago-guide[data-side="left"] .tago-actor[data-gesture="point"] :is(.tago-rig-arm-left,.tago-rig-elbow-left){animation:none}
+.tago-guide[data-side="left"] .tago-actor[data-gesture="point"] .tago-rig-arm-right{animation:tago-rig-point-right 2.14s ease-in-out 1 both}
+.tago-guide[data-side="left"] .tago-actor[data-gesture="point"] .tago-rig-elbow-right{animation:tago-rig-elbow-point-right 2.14s ease-in-out 1 both}
+.tago-actor[data-gesture="shift"]{animation:tago-rig-shift 2.2s ease-in-out 1 both}
+.tago-actor[data-gesture="rest"] .tago-rig-upper{animation:tago-rig-rest-upper 2.65s ease-in-out 1 both}
+.tago-actor[data-gesture="rest"] .tago-actor-head{animation:tago-rig-rest-head 2.65s ease-in-out 1 both}
+.tago-actor[data-gesture="stretch"]{animation:tago-rig-stretch-body 2.8s ease-in-out 1 both}
+.tago-actor[data-gesture="stretch"] .tago-rig-arm-left{animation:tago-rig-stretch-left 2.8s ease-in-out 1 both}
+.tago-actor[data-gesture="stretch"] .tago-rig-arm-right{animation:tago-rig-stretch-right 2.8s ease-in-out 1 both}
+.tago-actor[data-gesture="celebrate"]{animation:tago-rig-cheer 1.25s ease-in-out 1 both}
+.tago-actor[data-gesture="celebrate"] .tago-rig-arm-left{animation:tago-rig-cheer-left 1.25s ease-in-out 1 both}
+.tago-actor[data-gesture="celebrate"] .tago-rig-arm-right{animation:tago-rig-cheer-right 1.25s ease-in-out 1 both}
+.tago-actor[data-gesture="celebrate"] .tago-actor-head{animation:tago-rig-nod 1.25s ease-in-out 1 both}
+ .tago-actor[data-gesture="cap"] .tago-rig-arm-right{animation:tago-rig-cap-arm 2.15s ease-in-out 1 both}
+.tago-actor[data-gesture="cap"] .tago-rig-elbow-right{animation:tago-rig-cap-elbow 2.15s ease-in-out 1 both}
+.tago-actor[data-gesture="cap"] .tago-actor-head{animation:tago-rig-cap-head 2.15s ease-in-out 1 both}
+.tago-actor[data-gesture="rest"] .tago-rig-elbow-left{animation:tago-rig-rest-elbow 2.65s ease-in-out 1 both}
+@keyframes tago-rig-cap-arm{0%,100%{transform:none}35%,62%{transform:rotate(-145deg)}}
+@keyframes tago-rig-cap-elbow{0%,100%{transform:none}35%,62%{transform:rotate(-41deg)}}
+@keyframes tago-rig-cap-head{0%,100%{transform:none}45%,61%{transform:rotate(-3deg) translateY(.7px)}}
+@keyframes tago-rig-rest-elbow{0%,100%{transform:none}36%,69%{transform:rotate(-20deg)}}
+@keyframes tago-rig-idle{0%,100%{transform:rotate(-.35deg)}54%{transform:rotate(.5deg) scaleY(1.009)}}
+@keyframes tago-rig-breathe{0%,100%{transform:scaleY(1)}55%{transform:scaleY(1.018)}}
+@keyframes tago-rig-think{0%,100%{transform:none}42%,65%{transform:rotate(-7deg) translateY(.7px)}}
+@keyframes tago-rig-wave{0%,100%{transform:none}24%,67%{transform:rotate(-106deg)}}
+@keyframes tago-rig-elbow-wave{0%,100%{transform:none}24%,46%,67%{transform:rotate(-38deg)}35%,56%{transform:rotate(-10deg)}}
+@keyframes tago-rig-point{0%,100%{transform:none}22%,76%{transform:rotate(70deg)}}
+@keyframes tago-rig-point-right{0%,100%{transform:none}22%,76%{transform:rotate(-70deg)}}
+@keyframes tago-rig-elbow-point{0%,100%{transform:none}32%,69%{transform:rotate(22deg)}}
+@keyframes tago-rig-elbow-point-right{0%,100%{transform:none}32%,69%{transform:rotate(-22deg)}}
+@keyframes tago-rig-shift{0%,100%{transform:none}38%,69%{transform:rotate(-3deg) translateX(-1.7px) scaleY(.994)}}
+@keyframes tago-rig-rest-upper{0%,100%{transform:none}30%,67%{transform:scaleY(.963) rotate(2deg)}}
+@keyframes tago-rig-rest-head{0%,100%{transform:none}32%,67%{transform:translateY(2px) rotate(7deg)}}
+@keyframes tago-rig-stretch-body{0%,100%{transform:none}24%{transform:scaleY(.987) rotate(-1deg)}45%,66%{transform:scaleY(1.021) rotate(1deg)}}
+@keyframes tago-rig-stretch-left{0%,100%{transform:none}43%,63%{transform:rotate(138deg)}}
+@keyframes tago-rig-stretch-right{0%,100%{transform:none}43%,63%{transform:rotate(-142deg)}}
+@keyframes tago-rig-cheer{0%,100%{transform:none}18%{transform:translateY(2px) scaleY(.988)}42%{transform:translateY(-4px)}70%{transform:translateY(.8px) scaleY(.993)}}
+@keyframes tago-rig-cheer-left{0%,100%{transform:none}44%,57%{transform:rotate(110deg)}}
+@keyframes tago-rig-cheer-right{0%,100%{transform:none}44%,57%{transform:rotate(-109deg)}}
+@keyframes tago-rig-nod{0%,100%{transform:none}54%{transform:translateY(1.3px) scaleY(.974)}}
+.tago-guide[data-motion="off"] :is(.tago-actor,.tago-actor *){animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.tago-actor,.tago-actor *{animation:none!important;transition:none!important}}
+@media(min-width:690px){
+ .tago-guide[data-open="true"]{flex-direction:row;align-items:flex-end}
+ .tago-guide[data-open="true"][data-side="left"]{flex-direction:row-reverse}
+ .tago-guide .tago-guide-card{max-height:min(620px,calc(100dvh - var(--tg-edge) * 2 - 18px))}
+ .tago-guide-balloon::after{right:-7px;left:auto;bottom:calc(var(--tago-actor-size) * .66)}
+ .tago-guide[data-side="left"] .tago-guide-balloon::after{left:-7px;right:auto}
+}
+@media(max-width:480px){
+ .tago-guide{--tago-actor-width:65px;--tago-balloon-gap:8px;gap:var(--tago-balloon-gap)}
+ .tago-guide[data-open="true"]{--tago-actor-width:75px}
+ .tago-guide .tago-guide-inner{padding:10px 11px}
+ .tago-guide .tago-guide-header{padding:9px 10px;gap:6px}
+ .tago-guide .tago-guide-icon-btn{min-width:33px;min-height:33px}
+ .tago-guide .tago-guide-card{max-height:min(500px,calc(100dvh - var(--tago-actor-size) - 57px))}
+ .tago-guide .tago-guide-current strong{font-size:.79rem}
+}
+@media(max-height:424px){
+ .tago-guide{--tago-actor-width:57px}
+ .tago-guide[data-open="true"]{--tago-actor-width:68px}
+}
+
+/* Keep the source artwork's proportions. Expressive motion moves the stage, never its pixels. */
+.tago-guide{--tago-actor-width:106px}
+.tago-guide[data-open="true"]{--tago-actor-width:144px}
+.tago-actor{animation:tago-natural-idle 6.8s ease-in-out infinite!important}
+.tago-actor-render{display:none;position:absolute;inset:0;pointer-events:none}
+.tago-guide[data-art="render"] .tago-actor-render{display:block}
+.tago-guide[data-art="render"] :is(.tago-actor-body,.tago-actor-head){visibility:hidden}
+.tago-render-natural{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+ transform-origin:50% 96%;filter:drop-shadow(0 3px 3px #11190f48);
+ transition:transform .72s cubic-bezier(.2,.7,.35,1);
+}
+.tago-actor[data-writing="true"] .tago-render-natural{transform:translateX(-1px) rotate(-1.6deg)}
+.tago-actor[data-gesture="think"] .tago-render-natural{transform:translateX(1px) rotate(2deg)}
+.tago-actor[data-gesture="wave"] .tago-render-natural{transform:translateY(-2px) rotate(-2.5deg)}
+.tago-actor[data-gesture="rest"] .tago-render-natural{transform:translateY(1px) rotate(1.5deg)}
+.tago-actor[data-gesture="point"] .tago-render-natural{transform:translateX(1px) rotate(1.4deg)}
+.tago-actor[data-gesture="celebrate"] .tago-render-natural{transform:translateY(-3px) rotate(-2deg) scale(1.025)}
+@keyframes tago-natural-idle{
+ 0%,100%{transform:translate(0,0) rotate(-.5deg)}
+ 35%{transform:translate(1px,-2px) rotate(.55deg) scale(1.012)}
+ 68%{transform:translate(-.7px,-.8px) rotate(.15deg)}
+}
+.tago-living-signal{
+ position:absolute;right:1%;top:9%;display:flex;align-items:center;gap:3px;padding:5px 6px;
+ border:1px solid var(--tg-line);border-radius:12px;background:var(--tg-bg);color:var(--tg-active);
+ box-shadow:0 2px 7px #16342c1f;opacity:0;transform:translateY(3px);
+ transition:opacity .34s ease,transform .34s ease;pointer-events:none;
+}
+.tago-living-signal i{display:block;width:3px;height:3px;background:currentColor;border-radius:100%}
+.tago-guide[data-tone="wait"] .tago-living-signal,.tago-guide[data-speaking="true"] .tago-living-signal,
+.tago-guide[data-open="true"][data-tone="attention"] .tago-living-signal,
+.tago-guide[data-open="true"][data-tone="success"] .tago-living-signal{opacity:1;transform:none}
+.tago-guide:is([data-tone="attention"],[data-tone="success"]):not([data-speaking="true"]) .tago-living-signal i{display:none}
+.tago-guide[data-tone="attention"]:not([data-speaking="true"]) .tago-living-signal::after{content:"!";font-size:.72rem;line-height:.85;font-weight:800}
+.tago-guide[data-tone="success"]:not([data-speaking="true"]) .tago-living-signal::after{content:"✓";font-size:.72rem;line-height:.85;font-weight:800}
+.tago-guide:is([data-tone="wait"],[data-speaking="true"]) .tago-living-signal i{animation:tago-living-beat 1.32s ease-in-out infinite}
+.tago-living-signal i:nth-child(2){animation-delay:.15s!important}
+.tago-living-signal i:nth-child(3){animation-delay:.3s!important}
+@keyframes tago-living-beat{0%,64%,100%{opacity:.42;transform:translateY(0)}32%{opacity:1;transform:translateY(-2px)}}
+.tago-guide[data-motion="off"] .tago-actor,.tago-guide[data-motion="off"] .tago-living-signal i{animation:none!important}
+.tago-guide[data-motion="off"] .tago-render-natural{transform:none;transition:none}
+@media(prefers-reduced-motion:reduce){
+ .tago-guide .tago-actor,.tago-guide .tago-living-signal i{animation:none!important}
+ .tago-guide .tago-render-natural,.tago-guide .tago-living-signal{transition:none;transform:none}
+}
+.tago-guide .tago-guide-card{width:min(455px,calc(100vw - var(--tg-edge) * 2))}
+.tago-guide .tago-guide-header{position:sticky;top:0;z-index:3}
+.tago-guide .tago-guide-current p,.tago-guide .tago-guide-lesson dd,.tago-guide .tago-guide-focus p{
+ font-size:.86rem;line-height:1.52;overflow-wrap:anywhere;
+}
+.tago-guide .tago-guide-lesson summary{font-weight:760;cursor:pointer;font-size:.88rem;line-height:1.4;color:var(--tg-ink)}
+.tago-guide .tago-guide-lesson summary:focus-visible{outline:2px solid var(--tg-active);outline-offset:3px}
+.tago-guide-voice{display:grid;gap:7px;margin:9px 0 12px;padding:9px;border:1px solid var(--tg-line);border-radius:10px;background:var(--tg-tint)}
+.tago-guide-voice-actions{display:flex;flex-wrap:wrap;gap:6px}
+.tago-guide .tago-guide-voice button{
+ min-height:34px;padding:5px 9px;border:1px solid var(--tg-line);border-radius:8px;cursor:pointer;
+ background:var(--tg-bg);color:var(--tg-ink);font:inherit;font-size:.77rem;font-weight:700;
+}
+.tago-guide .tago-guide-voice button:disabled{opacity:.58;cursor:default}
+.tago-guide-voice label{display:flex;align-items:flex-start;gap:6px;color:var(--tg-ink);font-size:.77rem;line-height:1.3}
+.tago-guide-voice input{margin:1px 0 0;accent-color:var(--tg-active)}
+.tago-guide-voice-status{font-size:.74rem;color:var(--tg-muted)}
+.tago-guide-voice-status:empty{display:none}
+@media(pointer:coarse){.tago-guide .tago-guide-voice button{min-height:42px}}
+@media(max-width:689px){.tago-guide .tago-guide-card{max-height:min(610px,calc(100dvh - var(--tago-actor-size) - 55px))}}
+.tago-guide-notebook{margin-top:10px;border:1px solid var(--tg-line);border-radius:10px;overflow:hidden;background:var(--tg-bg)}
+.tago-guide-notebook summary{list-style:none;cursor:pointer;padding:7px 9px;display:flex;align-items:center;gap:6px;color:var(--tg-active);font-size:.74rem;font-weight:750;background:var(--tg-tint)}
+.tago-guide-notebook summary::-webkit-details-marker{display:none}
+.tago-guide-notebook summary::after{content:"▾";order:2}
+.tago-guide-notebook[open] summary::after{content:"▴"}
+.tago-guide-notebook summary:focus-visible{outline:2px solid var(--tg-active);outline-offset:-3px}
+.tago-guide-notebook summary svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.tago-guide-notebook summary span{margin-inline-start:auto;border-radius:8px;padding:0 5px;color:var(--tg-emphasis);background:var(--tg-active);font-size:.63rem}
+.tago-guide-notebook p{margin:6px 9px 3px;color:var(--tg-muted);font-size:.66rem;line-height:1.3}
+.tago-guide-notebook ol{margin:0;padding:0 8px 5px;list-style:none;max-height:112px;overflow:auto}
+.tago-guide-notebook li{padding:4px 1px;border-top:1px dashed var(--tg-line);color:var(--tg-ink);font-size:.69rem;line-height:1.3}
+.tago-guide-notebook time{display:inline-block;min-width:38px;color:var(--tg-muted);font-variant-numeric:tabular-nums}
+@media(max-width:480px){.tago-guide{--tago-actor-width:75px}.tago-guide[data-open="true"]{--tago-actor-width:89px}.tago-guide .tago-guide-headcopy p{font-size:.63rem}}
+@media(max-height:424px){.tago-guide{--tago-actor-width:58px}.tago-guide[data-open="true"]{--tago-actor-width:68px}}
+/* Sound remains reachable with the lab guide folded. */
+.tago-guide .tago-guide-external-sound{
+  position:absolute;inset-inline-end:calc(var(--tago-actor-width) - 3px);bottom:0;
+  z-index:2;pointer-events:auto;width:34px;height:34px;box-shadow:0 3px 9px #132d3126;
+}
+.tago-guide[data-side="left"] .tago-guide-external-sound{inset-inline-start:calc(var(--tago-actor-width) - 3px);inset-inline-end:auto}
+.tago-guide[data-open="true"] .tago-guide-external-sound{display:none}
+@media(pointer:coarse){.tago-guide .tago-guide-external-sound{width:42px;height:42px}}
+
+/* Tago rides the L plate, synchronized with the logo's existing motion. */
+.tagolab-asiento{
+  position:absolute;inset:0;z-index:3;
+  transform-origin:57.44% 51.3%;
+  animation:tagolab-placa 5.6s .55s ease-in-out both;
+}
+.tagolab-saludo-tago{
+  position:absolute;
+  left:57.53%;top:24.23%;width:26%;aspect-ratio:1;
+  transform:translate(-50%,-61%);
+  pointer-events:none;isolation:isolate;
+  animation:tagolab-tago-entrada 6.1s ease both;
+}
+.tagolab-saludo-tago[hidden]{display:none}
+.tagolab-saludo-tago::before{
+  content:"";position:absolute;z-index:-1;left:36%;right:31%;top:58%;
+  height:4.5%;border-radius:50%;background:#0e315653;filter:blur(3px);
+}
+.tagolab-postura-tago,.tagolab-tago-ola{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  filter:drop-shadow(0 3px 3px #0b203a35);
+}
+.tagolab-tago-ola{opacity:0}
+.tagolab-saludo-tago[data-animado="si"] .tagolab-tago-ola{opacity:1}
+.tagolab-saludo-tago[data-animado="si"] .tagolab-postura-tago{visibility:hidden}
+@keyframes tagolab-tago-entrada{
+  0%,35%{opacity:0;transform:translate(-50%,-64%) scale(.97)}
+  45%,84%{opacity:1;transform:translate(-50%,-61%)}
+  100%{opacity:0;transform:translate(-50%,-62%)}
+}
+@media(max-width:520px){.tagolab-saludo-tago{width:30%}}
+@media(prefers-reduced-motion:reduce){.tagolab-saludo-tago{display:none}}
+
+/* Tago's live geometry is drawn in perspective. A Blender still is only a graceful fallback. */
+.tago-blender-figure{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.tago-actor[data-figure="3d"]{animation:none!important;transform:none}
+.tago-actor[data-figure="3d"] .tago-blender-figure{opacity:1;filter:drop-shadow(0 3px 3px #11190f4d)}
+.tago-actor[data-figure="3d"] .tago-render-natural{visibility:hidden}
+
+/* The welcome chip is present in HTML before the interactive model loads. */
+.tago-guide-boot{z-index:10010}
+.tago-guide-boot-card{border:1px solid var(--tg-line);border-radius:13px;box-shadow:0 3px 15px #11242930;background:var(--tg-bg);max-width:min(280px,88vw);font-size:.80rem;padding:8px 11px}
+.tago-guide-boot-card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:8px;line-height:1.3}
+.tago-guide-boot-card summary::-webkit-details-marker{display:none}
+.tago-guide-boot-card svg{width:19px;height:19px;color:var(--tg-active);grid-row:span 2;align-self:center}
+.tago-guide-boot-card small{color:var(--tg-muted);font-size:.73rem}
+.tago-guide-boot-card ol{padding-inline-start:20px;line-height:1.45;margin:8px 0 3px}
+.tago-guide-name{display:inline-flex;align-items:center;gap:.28em;padding:3px 9px}
+.tago-guide-chevron{font-size:.9rem;line-height:.9;margin-inline-start:1px;color:var(--tg-active)}
+.tago-guide[data-open="true"] .tago-guide-chevron{transform:rotate(180deg)}
+.tago-guide[data-open="true"] .tago-guide-hint{display:none}
+.tago-guide-hint{color:var(--tg-muted);font-weight:620;max-width:min(172px,calc(100vw - 158px))}
+.tago-guide .tago-guide-card{width:min(486px,calc(100vw - var(--tg-edge) * 2))}
+.tago-guide .tago-guide-current p,.tago-guide .tago-guide-lesson dd{font-size:.87rem;line-height:1.53}
+.tago-guide .tago-guide-external-voice{
+ position:absolute;inset-inline-end:calc(var(--tago-actor-width) + 33px);bottom:0;z-index:2;
+ pointer-events:auto;width:34px;height:34px;box-shadow:0 3px 9px #132d3126;
+}
+.tago-guide[data-side="left"] .tago-guide-external-voice{inset-inline-start:calc(var(--tago-actor-width) + 33px);inset-inline-end:auto}
+.tago-guide .tago-guide-external-voice:disabled{opacity:.52;cursor:default}
+.tago-guide[data-open="true"] .tago-guide-external-voice{display:none}
+@media(pointer:coarse){
+ .tago-guide .tago-guide-external-voice{inset-inline-end:calc(var(--tago-actor-width) + 42px);width:42px;height:42px}
+ .tago-guide[data-side="left"] .tago-guide-external-voice{inset-inline-start:calc(var(--tago-actor-width) + 42px);inset-inline-end:auto}
+}
+.tago-guide[data-surface="sheet"]{z-index:2147483647;bottom:calc(9px + env(safe-area-inset-bottom,0px))}
+.tago-guide[data-surface="sheet"][data-open="false"] .tago-guide-stage{align-items:center}
+.tago-guide[data-surface="sheet"][data-open="false"] :is(.tago-actor-scene,.tago-guide-mini-speech){display:none}
+.tago-guide[data-surface="sheet"][data-open="false"] :is(.tago-guide-external-sound,.tago-guide-external-voice){
+ position:relative;inset:auto;width:34px;height:34px;
+}
+.tago-guide[data-surface="sheet"][data-open="false"] .tago-guide-launch{min-height:36px;background:var(--tg-bg);border:1px solid var(--tg-line);border-radius:9px;padding:0 5px;box-shadow:0 3px 9px #132d3126}
+.tago-guide[data-surface="sheet"][data-open="false"] .tago-guide-name{box-shadow:none;border:0}
+@media(max-width:480px) {
+ .tago-guide-steps{display:grid;grid-template-columns:repeat(3,1fr)}
+ .tago-guide .tago-guide-step{min-height:36px}
+ .tago-guide .tago-guide-hint{font-size:.69rem}
+}
+.tago-guide[data-open="true"][data-tone="teach"]:not([data-speaking="true"]) .tago-living-signal{opacity:1;transform:none}
+.tago-guide[data-tone="teach"]:not([data-speaking="true"]) .tago-living-signal i{display:none}
+.tago-guide[data-tone="teach"]:not([data-speaking="true"]) .tago-living-signal::after{content:"?";font-size:.72rem;line-height:.85;font-weight:800}
+
+/* Ground contact under the real mesh. Only the shadow changes width. */
+.tago-actor .tago-floor-contact{display:none;position:absolute;z-index:0;left:50%;bottom:4%;height:4%;width:52%;
+  pointer-events:none;border-radius:50%;opacity:.48;filter:blur(2px);
+  background:radial-gradient(ellipse at center,#17222091 0%,#1722204d 45%,#17222000 76%);
+  transform:translateX(calc(-50% + var(--tago-floor-shift,0px))) scaleX(var(--tago-floor-press,1))}
+.tago-actor[data-figure="3d"] .tago-floor-contact{display:block}
+.tago-blender-figure{z-index:1}
+html[data-theme="dark"] .tago-floor-contact{opacity:.70}
+@media(min-width:980px){.tago-guide .tago-guide-card{width:min(510px,calc(100vw - var(--tg-edge)*2))}}
+
+
+/* Segmented emergency rig: the live 3D canvas and the Blender still remain separate paths.
+ * Stable viewBox pivots allow the elbows/wrists to inherit the shoulder, never rotate about a mesh center.
+ */
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]){
+  animation:none!important;
+  --tf-body:0deg;--tf-head:0deg;--tf-hy:0px;--tf-l:-3deg;--tf-r:3deg;
+  --tf-el:-8deg;--tf-er:8deg;--tf-wl:3deg;--tf-wr:-3deg;
+  --tf-brow:0px;--tf-eye:1;--tf-smile:1;
+}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) :is(.tago-rig-upper,.tago-rig-arm,.tago-rig-elbow,.tago-rig-wrist,.tago-rig-eye-pose,.tago-rig-brows,.tago-actor-head){
+  animation:none;transition:transform .38s cubic-bezier(.2,.72,.35,1);
+}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) :is(.tago-rig-upper,.tago-rig-arm,.tago-rig-elbow,.tago-rig-wrist,.tago-rig-eye-pose,.tago-rig-eyes,.tago-rig-mouth,.tago-rig-shadow,.tago-rig-smile,.tago-rig-brows){transform-box:view-box}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-rig-upper{transform-origin:70px 139px;transform:rotate(var(--tf-body));animation:tago-fb-body-breathe 5.3s ease-in-out infinite}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-actor-head{background:transparent;transform:translateY(var(--tf-hy)) rotate(var(--tf-head));animation:tago-fb-head-breathe 5.3s ease-in-out infinite}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-rig-arm-left{transform-origin:41px 76px;transform:rotate(var(--tf-l))}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-rig-arm-right{transform-origin:100px 76px;transform:rotate(var(--tf-r))}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-rig-elbow-left{transform-origin:27px 104px;transform:rotate(var(--tf-el))}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-rig-elbow-right{transform-origin:113px 104px;transform:rotate(var(--tf-er))}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-rig-wrist-left{transform-origin:27px 127px;transform:rotate(var(--tf-wl))}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-rig-wrist-right{transform-origin:113px 127px;transform:rotate(var(--tf-wr))}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-rig-brows{transform:translateY(var(--tf-brow))}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-rig-eye-pose{transform-origin:24px 29px;transform:scaleY(var(--tf-eye))}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-rig-eyes{transform-origin:24px 29px;animation:tago-fb-blink 5.35s ease-in-out infinite}
+.tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) .tago-rig-smile{transform-origin:25px 42px;transform:scaleX(var(--tf-smile));transition:opacity .14s ease,transform .3s ease}
+.tago-rig-mouth{opacity:0;transform-origin:24.5px 42px}
+.tago-rig-shadow{pointer-events:none}
+html[data-theme="dark"] .tago-guide[data-art="symbol"] .tago-rig-shadow{filter:brightness(1.45);opacity:.85}
+
+/* Context poses. Supports the actual tone attributes and explicit gesture overrides. */
+.tago-guide[data-art="symbol"][data-tone="wait"] .tago-actor:not([data-figure="3d"]),
+.tago-guide[data-art="symbol"] .tago-actor[data-gesture="think"]:not([data-figure="3d"]){
+  --tf-body:-2deg;--tf-head:-7deg;--tf-hy:.8px;--tf-l:-98deg;--tf-el:-56deg;--tf-wl:-13deg;--tf-eye:.83;--tf-brow:.65px;
+}
+.tago-guide[data-art="symbol"][data-tone="teach"] .tago-actor:not([data-figure="3d"]),
+.tago-guide[data-art="symbol"] .tago-actor[data-gesture="point"]:not([data-figure="3d"]){
+  --tf-body:-1.4deg;--tf-head:3.5deg;--tf-l:38deg;--tf-el:18deg;--tf-wl:-12deg;
+}
+.tago-guide[data-art="symbol"][data-side="left"][data-tone="teach"] .tago-actor:not([data-figure="3d"]),
+.tago-guide[data-art="symbol"][data-side="left"] .tago-actor[data-gesture="point"]:not([data-figure="3d"]){
+  --tf-body:1.4deg;--tf-head:-3.5deg;--tf-l:-3deg;--tf-el:-8deg;--tf-wl:3deg;--tf-r:-38deg;--tf-er:-18deg;--tf-wr:12deg;
+}
+.tago-guide[data-art="symbol"][data-tone="attention"] .tago-actor:not([data-figure="3d"]),
+.tago-guide[data-art="symbol"] .tago-actor[data-gesture="notice"]:not([data-figure="3d"]){
+  --tf-body:1.8deg;--tf-head:1.2deg;--tf-hy:-.8px;--tf-l:-10deg;--tf-el:-22deg;
+  --tf-r:-29deg;--tf-er:-43deg;--tf-wr:10deg;--tf-eye:1.2;--tf-brow:-.8px;--tf-smile:.72;
+}
+.tago-guide[data-art="symbol"][data-tone="success"] .tago-actor:not([data-figure="3d"]),
+.tago-guide[data-art="symbol"] .tago-actor:is([data-gesture="celebrate"],[data-gesture="nod"]):not([data-figure="3d"]){
+  --tf-body:.8deg;--tf-head:2deg;--tf-l:25deg;--tf-r:-25deg;--tf-el:46deg;--tf-er:-46deg;
+  --tf-wl:9deg;--tf-wr:-9deg;--tf-eye:.93;--tf-smile:1.12;
+}
+.tago-guide[data-art="symbol"] .tago-actor[data-gesture="wave"]:not([data-figure="3d"]){
+  --tf-r:-71deg;--tf-er:-41deg;--tf-wr:3deg;--tf-head:-4deg;--tf-l:-3deg;--tf-el:-8deg;
+}
+.tago-guide[data-art="symbol"] .tago-actor[data-gesture="wave"]:not([data-figure="3d"]) .tago-rig-wrist-right{animation:tago-fb-wave-wrist .72s ease-in-out 3}
+.tago-guide[data-art="symbol"] .tago-actor[data-gesture="notice"]:not([data-figure="3d"]) .tago-rig-wrist-right{animation:tago-fb-emphasis 1.06s ease-in-out 2}
+.tago-guide[data-art="symbol"] .tago-actor:is([data-gesture="celebrate"],[data-gesture="nod"]):not([data-figure="3d"]) .tago-actor-head{animation:tago-fb-nod .86s ease-in-out 2}
+.tago-guide[data-art="symbol"][data-speaking="true"] .tago-actor:not([data-figure="3d"]) .tago-rig-mouth{opacity:1;animation:tago-fb-mouth .79s ease-in-out infinite}
+.tago-guide[data-art="symbol"][data-speaking="true"] .tago-actor:not([data-figure="3d"]) .tago-rig-smile{opacity:0}
+.tago-guide[data-art="symbol"][data-speaking="true"] .tago-actor:not([data-figure="3d"]):not([data-gesture="wave"]) .tago-rig-wrist-left{animation:tago-fb-talk-hand 2.9s ease-in-out infinite}
+
+@keyframes tago-fb-body-breathe{0%,100%{translate:0 0}52%{translate:0 -1.05px}}
+@keyframes tago-fb-head-breathe{0%,100%{translate:0 0}52%{translate:0 -.76px}}
+@keyframes tago-fb-blink{0%,30%,34%,73%,77%,100%{transform:scaleY(1)}32%,75%{transform:scaleY(.05)}}
+@keyframes tago-fb-mouth{0%,100%{transform:scale(1,.26)}17%{transform:scale(1.02,.87)}36%{transform:scale(.76,.53)}55%{transform:scale(.93,1.12)}73%{transform:scale(.92,.41)}87%{transform:scale(.68,.78)}}
+@keyframes tago-fb-wave-wrist{0%,100%{rotate:0deg}48%{rotate:17deg}}
+@keyframes tago-fb-emphasis{0%,100%{rotate:0deg}27%{rotate:9deg}54%{rotate:-5deg}}
+@keyframes tago-fb-talk-hand{0%,100%{rotate:0deg}24%{rotate:-7deg}59%{rotate:4.5deg}76%{rotate:0deg}}
+@keyframes tago-fb-nod{0%,100%{rotate:0deg;translate:0 0}40%{rotate:-5deg;translate:0 .85px}70%{rotate:-.75deg;translate:0 .27px}}
+
+/* Keep the grounded figure neutral without clipping head/limbs or announcing movement. */
+.tago-guide[data-art="symbol"][data-motion="off"] .tago-actor:not([data-figure="3d"]) :is(.tago-rig-upper,.tago-rig-arm,.tago-rig-elbow,.tago-rig-wrist,.tago-rig-brows,.tago-rig-eye-pose,.tago-actor-head){
+  transform:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .tago-guide[data-art="symbol"] .tago-actor:not([data-figure="3d"]) :is(.tago-rig-upper,.tago-rig-arm,.tago-rig-elbow,.tago-rig-wrist,.tago-rig-brows,.tago-rig-eye-pose,.tago-actor-head){transform:none!important}
+}

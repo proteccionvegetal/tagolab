@@ -1,0 +1,40 @@
+<svg id="encabezado" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="titulo">
+  <title id="titulo">Protección Vegetal · Hoja dentro de una molécula</title>
+  <style>
+    .molecula, .hoja { transform-box: view-box; transform-origin: 32px 32px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .molecula { animation: giro 4.6s cubic-bezier(.45,0,.25,1) both; }
+      .hoja { animation: enfoque 4.6s ease-in-out both; }
+      svg:target .molecula { animation: giro-periodico 10s ease-in-out infinite; }
+      svg:target .hoja { animation: none; }
+      @keyframes giro-periodico {
+        0% { transform: rotate(0deg); }
+        25%, 100% { transform: rotate(360deg); }
+      }
+      @keyframes giro {
+        0%, 8% { transform: rotate(-60deg); }
+        64%, 100% { transform: rotate(60deg); }
+      }
+      @keyframes enfoque {
+        0%, 45% { transform: scale(.92); }
+        74%, 88% { transform: scale(1.23); }
+        100% { transform: scale(1.06); }
+      }
+    }
+  </style>
+  <g class="molecula" stroke="#205849" stroke-width="2.8" stroke-linejoin="round">
+    <path d="M32 7 54 19.5v25L32 57 10 44.5v-25Z" fill="none"/>
+    <g fill="#f5f9ed">
+      <circle cx="32" cy="7" r="4.4" fill="#9abf72"/>
+      <circle cx="54" cy="19.5" r="3.2"/>
+      <circle cx="54" cy="44.5" r="4.1"/>
+      <circle cx="32" cy="57" r="3.2"/>
+      <circle cx="10" cy="44.5" r="4.1" fill="#9abf72"/>
+      <circle cx="10" cy="19.5" r="3.2"/>
+    </g>
+  </g>
+  <g class="hoja">
+    <path fill="#40805a" d="M23 40c-4-11 2-19 18-21 0 14-5 23-18 21Z"/>
+    <path d="M23 40c5-7 10-12 14-16m-7 10 1-6" fill="none" stroke="#e9f4d8" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TagoLab™</title>
+<script>
+(() => {
+  const key = "lemarscience-color-theme";
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  const root = document.documentElement;
+  let chosen;
+  const apply = () => {
+    const dark = chosen ? chosen === "dark" : media.matches;
+    root.dataset.theme = dark ? "dark" : "light";
+    const button = document.getElementById("lab-theme-toggle");
+    if (button) {
+      button.setAttribute("aria-pressed", String(dark));
+      button.querySelector("span").textContent = dark ? "Modo claro" : "Modo oscuro";
+    }
+  };
+  const read = value => value === "dark" || value === "light" ? value : undefined;
+  try { chosen = read(localStorage.getItem(key)); } catch {}
+  apply();
+  document.addEventListener("DOMContentLoaded", () => {
+    const button = document.getElementById("lab-theme-toggle");
+    apply();
+    button.addEventListener("click", () => {
+      chosen = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem(key,chosen); } catch {}
+      apply();
+    });
+  });
+  media.addEventListener?.("change",apply);
+  addEventListener("storage", event => {
+    if (event.key === key || event.key === null) { chosen = read(event.newValue); apply(); }
+  });
+})();
+</script>
+<link rel="icon" type="image/png" href="tagolab-icono.png">
+<link rel="stylesheet" href="marcas.css">
+<link rel="stylesheet" href="navegacion.css?v=2">
+<link rel="stylesheet" href="pie-institucional.css?v=1">
+<link rel="stylesheet" href="lemarlab.css?v=23-graficos">
+<link rel="stylesheet" href="tagolab-entrada.css?v=3">
+<link rel="stylesheet" href="tagolab-guia.css?v=12-movimiento">
+<style>.lab-plot-inactive{opacity:.58} #lab-plot-provenance:empty{display:none} #lab-plot-provenance{font-weight:600}</style>
+</head>
+<body class="lab">
+<svg class="tagolab-filtros" width="0" height="0" aria-hidden="true">
+ <filter id="tagolab-letra-original" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.16 0 0 0 -0.16" result="letra"/>
+  <feComposite in="letra" in2="SourceAlpha" operator="in" result="silueta"/>
+  <feFlood class="tagolab-tinta" result="azul"/>
+  <feComposite in="azul" in2="silueta" operator="in"/>
+ </filter>
+</svg>
+<div class="tagolab-intro" aria-hidden="true" hidden>
+ <div class="tagolab-marca">
+  <div class="tagolab-destello"><div class="tagolab-orbita"></div></div>
+  <img class="tagolab-capa tagolab-letras tagolab-izquierda" src="tagolab-logo.png" alt="">
+  <img class="tagolab-capa tagolab-letras tagolab-derecha" src="tagolab-logo.png" alt="">
+  <img class="tagolab-capa tagolab-placa" src="tagolab-logo.png" alt="">
+  <div class="tagolab-asiento">
+   <div class="tagolab-saludo-tago" hidden>
+    <img class="tagolab-postura-tago" src="tagolab-tago-bienvenida.webp?v=1" width="640" height="640" alt="" decoding="async">
+    <canvas class="tagolab-tago-ola"></canvas>
+   </div>
+  </div>
+ </div>
+</div>
+<header class="encabezado-institucional">
+ <h1 class="tagolab-cabecera" aria-label="TagoLab™"><img class="tagolab-cabecera-letra" src="tagolab-icono.png" width="36" height="36" alt=""></h1>
+
+ <nav class="logos-tesis" aria-label="Sitios institucionales">
+  <a href="https://www.unne.edu.ar/" target="_blank" rel="noopener"><img src="logo-unne.svg" alt="UNNE"></a>
+  <a href="https://www.agr.unne.edu.ar/" target="_blank" rel="noopener"><img src="logo-fca.svg" alt="Facultad de Ciencias Agrarias"></a>
+ </nav>
+</header>
+<div class="lab-view-actions">
+ <a class="lab-home" href="https://proteccionvegetal.github.io/biocotton/#inicio">← Inicio</a>
+ <div class="lab-view-controls">
+  <button class="lab-theme-toggle" id="lab-theme-toggle" type="button" aria-pressed="false" aria-label="Modo oscuro"><span aria-hidden="true">Modo oscuro</span></button>
+ <button class="lab-fullscreen" data-site-fullscreen type="button" title="Pantalla completa" aria-label="Pantalla completa"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+ </div>
+</div>
+<main class="lab-layout">
+ <section class="lab-card lab-data" aria-labelledby="lab-data">
+  <h2 id="lab-data">1. Cargá y revisá los datos</h2>
+  <div class="lab-file-group">
+  <label>Tabla CSV o Excel <input id="lab-file" type="file" accept=".csv,.xls,.xlsx,text/csv"></label>
+  <label id="lab-sheet-field" hidden>Hoja de Excel <select id="lab-sheet"></select></label>
+  <label id="lab-format-field">Formato del CSV <select id="lab-format"><option value="comma">Coma · decimal con punto</option><option value="semicolon">Punto y coma · decimal con coma</option><option value="semicolon-dot">Punto y coma · decimal con punto</option><option value="comma-comma">Coma · decimal con coma (valores entre comillas)</option></select></label>
+  <div class="lab-buttons"><button id="lab-load" type="button">Cargar tabla</button><button id="lab-example" type="button">Probar con datos de ejemplo</button></div>
+  <p id="lab-data-status">Esperando una tabla. La primera fila debe contener los encabezados.</p>
+  <details class="lab-help"><summary>Respaldo de la tabla en este navegador</summary>
+   <p>Se guarda la última tabla importada o con cambios aplicados. No se guardan imágenes, código ni resultados. No es una copia en la nube.</p>
+   <p id="lab-backup-status" role="status"></p>
+   <div class="lab-buttons"><button id="lab-backup-restore" type="button" hidden>Recuperar tabla</button><button id="lab-backup-remove" type="button" hidden>Borrar respaldo local</button></div>
+  </details>
+  </div>
+  <details class="lab-sheet-preview" id="lab-sheet-preview" hidden>
+   <summary>Ver y editar tabla</summary>
+   <button type="button" id="lab-sheet-fullscreen" class="lab-sheet-fullscreen-toggle" aria-pressed="false">Pantalla completa</button>
+   <p>La tabla editada queda en esta sesión. Tu archivo original no cambia.</p>
+   <details class="lab-sheet-structure">
+    <summary>Agregar o borrar filas y columnas</summary>
+    <div class="lab-sheet-tools" id="lab-sheet-tools">
+     <fieldset><legend>Filas</legend>
+      <label>Fila <select id="lab-sheet-row"></select></label>
+      <div class="lab-buttons"><button type="button" id="lab-sheet-row-add">Insertar fila</button><button type="button" id="lab-sheet-row-del" class="lab-sheet-delete">Borrar fila</button></div>
+     </fieldset>
+     <fieldset><legend>Columnas</legend>
+      <label>Columna <select id="lab-sheet-col"></select></label>
+      <label>Nombre de la nueva columna <input id="lab-sheet-col-name" type="text" maxlength="100" placeholder="Ej.: Altura final"></label>
+      <label>Tipo <select id="lab-sheet-col-type"><option value="numeric">Número</option><option value="text">Texto</option></select></label>
+      <div class="lab-buttons"><button type="button" id="lab-sheet-col-add">Insertar columna</button><button type="button" id="lab-sheet-col-del" class="lab-sheet-delete">Borrar columna</button></div>
+     </fieldset>
+    </div>
+    <p id="lab-sheet-structure-help">Se inserta antes de la fila o columna elegida. Seleccioná «Al final» para agregar después de la última.</p>
+    <div id="lab-sheet-delete-confirm" hidden>
+     <p id="lab-sheet-delete-prompt" role="status"></p>
+     <div class="lab-buttons"><button type="button" id="lab-sheet-delete-yes">Confirmar borrado</button><button type="button" id="lab-sheet-delete-no">Cancelar</button></div>
+    </div>
+   </details>
+   <div class="lab-sheet-scroll" tabindex="0" role="region" aria-label="Vista de la tabla importada"><table id="lab-sheet-table"></table></div>
+   <p id="lab-sheet-pending" class="lab-pending" role="status" hidden></p>
+   <div class="lab-buttons">
+    <button type="button" id="lab-sheet-prev">Anterior</button><span id="lab-sheet-page"></span><button type="button" id="lab-sheet-next">Siguiente</button>
+    <button type="button" id="lab-sheet-apply" aria-describedby="lab-sheet-pending" disabled>Aplicar cambios</button><button type="button" id="lab-sheet-reset" disabled>Descartar cambios pendientes</button><button type="button" id="lab-sheet-export">Descargar tabla (CSV para Excel)</button>
+   </div>
+   <p id="lab-sheet-status" role="status"></p>
+  </details>
+  <details class="lab-file-group lab-images-extra" id="lab-images-extra">
+  <summary>Adjuntar imágenes <span id="lab-image-count">· opcional</span></summary>
+  <label>Elegir imágenes <input id="lab-images" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+  <p id="lab-image-status">Adjuntá PNG, JPEG o WebP para previsualizarlos. El análisis guiado trabaja con los datos de la tabla.</p>
+  <details class="lab-help">
+   <summary>Cómo usar las imágenes en R</summary>
+   <p><code>imagenes</code> contiene las rutas de los archivos adjuntos en la sesión. Usá <code>print(imagenes)</code> para consultarlas. Para procesar una imagen con R hace falta un lector del formato.</p>
+   <p>Adjuntá un PNG y probá este ejemplo. El botón prepara el paquete <code>png</code>, lee el primer PNG y lo muestra con gráficos base de R.</p>
+   <pre id="lab-image-code">archivos_png &lt;- grep("\\.png$", imagenes, ignore.case=TRUE, value=TRUE)
+if (!length(archivos_png)) stop("Adjuntá primero una imagen PNG.")
+foto &lt;- png::readPNG(archivos_png[1], native=TRUE)
+alto &lt;- nrow(foto)
+ancho &lt;- ncol(foto)
+par(mar=c(1, 1, 2, 1))
+plot.new()
+plot.window(c(0, ancho), c(0, alto), asp=1)
+rasterImage(foto, 0, 0, ancho, alto)
+title("Imagen adjunta")</pre>
+   <button type="button" id="lab-image-example">Ejecutar ejemplo PNG</button>
+   <p>Para repetir el ejemplo en el editor, copiá el código después de ejecutarlo una vez. Podés seguir previsualizando JPEG y WebP en la galería.</p>
+  </details>
+  <div id="lab-gallery"></div>
+  </details>
+ </section>
+ <section class="lab-card lab-analysis" aria-labelledby="lab-analysis">
+  <h2 id="lab-analysis">2. Configurá el análisis</h2>
+  <form id="lab-form">
+   <div class="lab-fields">
+    <label>Variable respuesta <select id="lab-response" required></select></label>
+    <label>Tratamiento / factor A <select id="lab-treatment" required></select></label>
+    <label>Prueba o diseño <select id="lab-method"><option value="anova">ANOVA</option><option value="descriptive">Solo descriptivos</option><option value="duncan">ANOVA y Duncan</option><option value="tukey">ANOVA y Tukey</option><option value="lsd">ANOVA y LSD de Fisher</option><option value="kruskal">Kruskal–Wallis</option><option value="factorial">ANOVA factorial A × B</option><option value="split">Parcelas divididas</option><option value="repeated">Medidas repetidas · modelo mixto</option></select></label>
+    <label id="lab-factor-field" hidden><span id="lab-factor-label">Segundo factor (B)</span> <select id="lab-factor"><option value="">Elegí una columna</option></select></label>
+    <label id="lab-plot-id-field" hidden><span id="lab-plot-id-label">Identificador de parcela principal</span> <select id="lab-plot-id"><option value="">Elegí una columna</option></select><small id="lab-unit-help"></small></label>
+    <label id="lab-unit-mode-field">Unidad experimental
+     <select id="lab-unit-mode" required>
+      <option value="">Elegí la unidad</option>
+      <option value="independent">Cada registro es una unidad independiente</option>
+      <option value="column">Identificar por columna (maceta, parcela, planta, etc.)</option>
+      <option value="row">Fila de macetas (a partir de Posición)</option>
+     </select>
+    </label>
+    <label id="lab-unit-column-field" hidden><span id="lab-unit-column-label">ID de unidad experimental</span>
+     <select id="lab-unit-column"><option value="">Elegí una columna</option></select>
+    </label>
+    <label id="lab-fixed-effects-field" hidden>Efectos fijos <select id="lab-fixed-effects"><option value="interaction">Tratamiento × momento</option><option value="additive">Tratamiento + momento</option><option value="time">Solo momento</option><option value="treatment">Solo tratamiento</option></select></label>
+   </div>
+   <div id="lab-unit-options" hidden>
+    <label><input id="lab-unit-aggregate" type="checkbox"> Promediar las submuestras de cada unidad antes del análisis</label>
+    <p id="lab-unit-description"></p>
+   </div>
+   <p id="lab-unit-preview" role="status" aria-live="polite" hidden></p>
+   <details class="lab-config-extra">
+    <summary>Opciones avanzadas</summary>
+    <div class="lab-fields">
+    <label>Transformación <select id="lab-transform"><option value="">Escala original</option><option value="sqrt">Raíz de x + 0,5</option><option value="log">Log natural de x + 1</option><option value="asin">Arcoseno de raíz (proporción 0–1)</option><option value="percent">Arcoseno de raíz (porcentaje 0–100)</option></select></label>
+    <label>Bloque (opcional) <select id="lab-block"><option value="">Sin bloque</option></select></label>
+    <label>Separar análisis por (opcional) <select id="lab-stratum"><option value="">Sin separar</option></select></label>
+    <label>Nivel de significación (α) <input id="lab-alpha" type="number" value="0.05" min="0.001" max="0.2" step="0.001" required></label>
+    </div>
+   <details class="lab-batch-picker"><summary>Analizar más variables <span id="lab-batch-count"></span></summary><div id="lab-batch" role="group" aria-label="Variables adicionales"></div></details>
+   <details class="lab-help">
+    <summary>Cuándo usar Tukey, Duncan o LSD</summary>
+    <ul>
+     <li><strong>Tukey.</strong> Para comparar todos los pares de medias con control del error familiar bajo los supuestos del modelo.</li>
+     <li><strong>Duncan.</strong> Es más liberal. Al comparar varios tratamientos, aumenta la probabilidad de declarar alguna diferencia por azar. Si lo usás para explorar, indicá qué prueba aplicaste.</li>
+     <li><strong>LSD de Fisher.</strong> Aquí se aplica con protección previa. Solo se ejecuta si el ANOVA del tratamiento es significativo. Con más de tres grupos, esa protección no garantiza el control fuerte del error familiar.</li>
+    </ul>
+   </details>
+    <label class="lab-optional-svg"><input type="checkbox" id="lab-svg-plots"> Exportación vectorial (SVG; puede requerir paquetes)</label>
+   </details>
+   <p id="lab-assumption-note">TagoLab genera automáticamente los diagnósticos de supuestos cuando corresponden al análisis.</p>
+   <section class="lab-review" aria-labelledby="lab-review-title"><h3 id="lab-review-title">Antes de ejecutar</h3><p id="lab-analysis-review">Cargá una tabla para ver la configuración del análisis.</p><p id="lab-analysis-warning" role="status" hidden></p><p id="lab-subsamples-review" class="lab-warning" role="status" hidden></p></section>
+   <button type="submit" id="lab-run" disabled>Ejecutar en R</button>
+  </form>
+  <details class="lab-code-panel"><summary>Editor de código R</summary>
+   <label>Script de la sesión <textarea id="lab-code" rows="8" spellcheck="false">if (exists("datos")) print(head(datos))
+print(imagenes)</textarea></label>
+   <p id="lab-code-origin" role="status"></p>
+   <div class="lab-buttons"><button id="lab-run-code" type="button">Ejecutar código</button><button id="lab-download-code" type="button" title="Descarga los datos y el historial reproducible de los análisis y gráficos ejecutados; no ejecuta cambios pendientes">Descargar .R para R de escritorio</button></div>
+  </details>
+  <progress id="lab-progress" aria-label="R está trabajando" hidden></progress>
+  <p id="lab-engine-status" role="status">WebR se inicia al usar el laboratorio por primera vez.</p>
+   <p id="lab-status" role="status"></p>
+ </section>
+ <section class="lab-card lab-results" aria-labelledby="lab-results">
+  <div class="lab-result-title"><h2 id="lab-results">Resultados</h2><div class="lab-buttons"><button id="lab-download" type="button" title="Descarga la salida completa de R, incluidas notas y advertencias" disabled>Descargar TXT</button><button id="lab-download-csv" type="button" title="Descarga tablas de resultados individuales para Excel o Calc" aria-controls="lab-result-csv-menu" aria-expanded="false" disabled>Descargar tablas de resultados (CSV)</button></div></div>
+  <div id="lab-result-csv-menu" class="lab-buttons" hidden></div>
+  <p id="lab-results-empty">Cuando ejecutes un análisis, vas a ver acá los gráficos y las tablas.</p>
+  <section id="lab-graphics" hidden aria-labelledby="lab-graphics-title">
+   <h3 id="lab-graphics-title">Vista de gráficos</h3>
+   <div id="lab-plot-feature"></div>
+  </section>
+  <details id="lab-plot-custom" hidden>
+   <summary>Personalizar gráfico</summary>
+   <p>Este panel cambia la presentación del último análisis, no los datos ni el modelo.</p>
+   <div class="lab-plot-custom-grid">
+    <label>Resultado <select id="lab-plot-scope"></select></label>
+    <label>Tipo de gráfico <select id="lab-plot-type">
+      <optgroup label="Comparar grupos"><option value="bars">Barras con error</option><option value="points">Puntos con error</option><option value="dot">Dispersión por grupo</option><option value="box">Cajas y bigotes</option><option value="violin">Violín</option><option value="interaction">Interacción</option></optgroup>
+      <optgroup label="XY y series"><option value="xy">Dispersión XY</option><option value="xyline">XY con línea</option><option value="paired">Líneas pareadas por unidad</option></optgroup>
+      <optgroup label="Composición"><option value="grouped">Barras agrupadas</option><option value="stacked">Barras apiladas</option><option value="stacked100">Barras apiladas 100%</option><option value="pie">Circular (torta)</option><option value="donut">Anillo</option></optgroup>
+     </select></label>
+    <label id="lab-plot-error-field">Barras de error <select id="lab-plot-error"><option value="se">Error estándar (EE)</option><option value="sd">Desvío estándar (DE)</option><option value="ci95">IC 95%</option><option value="none">Ninguna</option></select></label>
+    <label id="lab-plot-center-field">Centro <select id="lab-plot-center"><option value="mean">Media</option><option value="median">Mediana</option></select></label>
+    <label id="lab-plot-axisx-field" hidden>Variable del eje X <select id="lab-plot-axisx"></select></label>
+    <label id="lab-plot-axisy-field">Variable del eje Y <select id="lab-plot-axisy"></select></label>
+    <label id="lab-plot-group-field">Agrupar por <select id="lab-plot-group"></select></label>
+    <label id="lab-plot-fit-field">Mostrar tendencia <select id="lab-plot-fit"><option value="none">Ninguna</option><option value="linear">Lineal</option><option value="smooth">Curva suave (LOESS)</option></select></label>
+    <label id="lab-plot-measure-field">Mostrar <select id="lab-plot-measure"><option value="count">Conteo</option><option value="percent">Porcentaje</option></select></label>
+    <label>Paleta <select id="lab-plot-palette"><option value="classic">Clásica</option><option value="viridis">Viridis (accesible)</option><option value="soft">Tonos suaves</option><option value="gray">Escala de grises</option></select></label>
+    <label id="lab-plot-legend-field">Leyenda <select id="lab-plot-legend"><option value="auto">Automática</option><option value="topright">Arriba a la derecha</option><option value="topleft">Arriba a la izquierda</option><option value="bottomright">Abajo a la derecha</option><option value="bottomleft">Abajo a la izquierda</option><option value="none">Oculta</option></select></label>
+    <label id="lab-plot-order-field">Orden de categorías <select id="lab-plot-order"><option value="analysis">Del análisis</option><option value="appearance">De aparición en la tabla</option><option value="alphabetical">Alfabético</option></select></label>
+    <label>Escala de texto <select id="lab-plot-text-scale"><option value="0.85">85 %</option><option value="1" selected>100 %</option><option value="1.15">115 %</option><option value="1.3">130 %</option></select></label>
+    <label class="lab-plot-custom-title">Título <input id="lab-plot-title" type="text" maxlength="140" placeholder="Automático"></label>
+    <label>Etiqueta del eje X <input id="lab-plot-x" type="text" maxlength="100" placeholder="Automática"></label>
+    <label>Etiqueta del eje Y <input id="lab-plot-y" type="text" maxlength="100" placeholder="Automática"></label>
+   </div>
+   <div class="lab-plot-custom-options">
+    <label id="lab-plot-individual-field"><input id="lab-plot-individual" type="checkbox"> Mostrar datos individuales</label>
+    <label id="lab-plot-letters-field"><input id="lab-plot-letters" type="checkbox" checked> Letras de significancia (CLD)</label>
+    <label><input id="lab-plot-clean" type="checkbox" checked> Estilo limpio</label>
+    <label><input id="lab-plot-svg" type="checkbox"> Generar también SVG</label>
+   </div>
+   <div class="lab-buttons"><button id="lab-plot-build" type="button" disabled>Generar gráfico</button></div>
+   <p id="lab-plot-provenance" role="status"></p>
+   <p id="lab-plot-custom-help"></p>
+   <p id="lab-plot-custom-status" role="status"></p>
+   <div id="lab-plot-custom-output" aria-label="Gráfico personalizado"></div>
+   <details class="lab-plot-code"><summary>Vista previa del código R del gráfico</summary><p>Este es el código del último gráfico generado. Es el mismo que se guarda en el .R.</p><pre id="lab-plot-r-code" tabindex="0">Generá un gráfico para ver su código R.</pre></details>
+  </details>
+  <section id="lab-tables" hidden aria-labelledby="lab-tables-title">
+   <h3 id="lab-tables-title">Tablas y resumen</h3>
+   <div id="lab-summary"></div>
+  </section>
+  <details id="lab-more-plots" hidden><summary>Más gráficos <span id="lab-plot-count"></span></summary><div id="lab-plots"></div></details>
+  <details id="lab-console"><summary>Salida completa de R</summary><pre id="lab-output" tabindex="0">Los resultados aparecen aquí.</pre></details>
+ </section>
+</main>
+<aside id="tago-guide-boot" class="tago-guide tago-guide-boot" aria-label="Tago, guía de TagoLab">
+ <details class="tago-guide-boot-card">
+  <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19C2 11 8 5 20 4c0 10-5 16-14 15m-1 1c3-4 7-7 12-11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <strong>Tago · Guía de análisis</strong><small>Primero, cargá tu tabla.</small></summary>
+  <ol><li>Cargá y revisá los datos.</li><li>Elegí la unidad experimental y el diseño.</li><li>Revisá las opciones y verificá el modelo.</li><li>Ejecutá en R y leé los resultados.</li><li>Personalizá el gráfico y exportá.</li></ol>
+ </details>
+</aside>
+<script src="navegacion.js?v=7"></script>
+<script src="pie-institucional.js?v=2"></script>
+<script src="tagolab-entrada.js" defer></script>
+<script src="tagolab-repro.js?v=7-trazabilidad" defer></script>
+<script src="lemarlab.js?v=26-resultados" defer></script>
+<script src="tagolab-catalogo.js?v=3-editorial" defer></script>
+<script src="tagolab-graficos.js?v=7-vigencia" defer></script>
+<script src="tagolab-sesion.js?v=1" defer></script>
+<script src="tago-audio.js?v=3" defer></script>
+<script src="tagolab-tago-mesh.js?v=1" defer></script>
+<script src="tagolab-tago-voz.js?v=3-frases" defer></script>
+<script src="tagolab-tago-gestos.js?v=1" defer></script>
+<script src="tagolab-tago-actuacion.js?v=1" defer></script>
+<script src="tagolab-tago-three.js?v=1" defer></script>
+<script src="tagolab-tago-3d.js?v=9-proporciones" defer></script>
+<script src="tagolab-tago-intro.js?v=1" defer></script>
+<script src="tagolab-guia.js?v=13-voz" defer></script>
+<script src="regreso-pv.js?v=1" defer></script></body>
+</html>

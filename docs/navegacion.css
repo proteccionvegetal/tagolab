@@ -1,0 +1,82 @@
+.sitio-seccion, iframe.sitio-marco-ampliado {
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  z-index: 10000;
+  width: 100% !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  border: 0;
+  background: #eff3ef;
+}
+.sitio-ampliacion {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(96vw, 1500px);
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  padding: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #195344;
+}
+.sitio-ampliacion[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
+.sitio-ampliacion::backdrop { background: #122c24df; }
+.sitio-ampliacion button, button.sitio-ampliar-grafico {
+  justify-self: start;
+  padding: 4px 9px;
+  border: 1px solid #b7d4c7;
+  border-radius: 6px;
+  color: #195344;
+  background: #f1f8f4;
+  cursor: pointer;
+}
+button.sitio-ampliar-grafico { flex: none; font-size: .75rem; margin: 2px; }
+.sitio-ampliacion-barra {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 4px;
+  border-bottom: 1px solid #cedbd3;
+}
+.sitio-ampliacion-titulo {
+  flex: 1 1 13ch;
+  margin: 0;
+  color: #172e26;
+  font: 700 clamp(.85rem, 2vw, 1.15rem)/1.2 "Segoe UI", sans-serif;
+}
+.sitio-ampliacion-barra label { font: 600 .82rem "Segoe UI", sans-serif; }
+.sitio-ampliacion-zoom {
+  width: auto;
+  margin: 0;
+  padding: 4px 7px;
+  color: #172e26;
+  background: #fff;
+  border: 1px solid #91a89a;
+  border-radius: 5px;
+  font: inherit;
+}
+.sitio-ampliacion-vista {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+.sitio-ampliacion img, .sitio-ampliacion svg, .sitio-ampliacion iframe {
+  display: block;
+  width: var(--ampliacion, 100%);
+  height: var(--ampliacion, 100%);
+  max-width: none;
+  max-height: none;
+  border: 0;
+  object-fit: contain;
+}
+
+.sitio-salir { position: fixed; z-index: 9999; inset: auto 12px 48px auto; color: #195344; background: #fff; border: 1px solid #b7d4c7; border-radius: 6px; }
+.sitio-salir[hidden] { display: none; }
