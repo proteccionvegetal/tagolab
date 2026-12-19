@@ -1,0 +1,23 @@
+body.lab{background:#f2f6f4;color:#153c42;font-family:"Segoe UI",sans-serif}
+.lab>header.encabezado-institucional{background:#133e45;padding-inline:clamp(16px,5vw,84px)}
+.lab-view-actions{display:none}
+.flow{max-width:1100px;margin:0 auto;padding:32px clamp(16px,4vw,54px) 54px}
+.flow h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.055em;margin:14px 0 8px;line-height:1.05}
+.flow h2{margin:0 0 14px;color:#163d44}
+.flow p{line-height:1.55}.landing{padding:clamp(20px,7vw,94px) 0}
+.choices,.steps,.toolbar,.tabs,.projectbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.choices{margin-top:30px}.flow button,.flow select,.flow input{font:inherit}
+.flow button{border:1px solid #a8bfb9;background:white;border-radius:8px;padding:9px 16px;color:#17424a;cursor:pointer}
+.flow button:disabled{opacity:.48;cursor:default}.flow button.primary,.flow button[aria-current=true]{background:#11645c;color:white;border-color:#11645c}
+.choices button{min-height:80px;min-width:min(235px,100%);font-size:20px;font-weight:650;text-align:left}
+.projectbar{justify-content:space-between}.projectbar input{border:0;border-bottom:1px solid #adc1ba;background:transparent;font-size:20px;max-width:100%}
+.steps{margin:22px 0;gap:5px}.steps button{flex:1}.flow-panel{background:white;border:1px solid #cddbd6;border-radius:14px;padding:clamp(16px,3vw,32px);min-width:0}
+.flow-panel table{border-collapse:collapse;width:100%;font-size:14px}.flow-panel td,.flow-panel th{padding:8px;border-bottom:1px solid #d8e4df;text-align:left}.scrolltable{overflow:auto;margin:14px 0}
+.flow select,.flow input[type=text]{padding:8px;border:1px solid #b9cbc4;border-radius:5px}.flow .lab-card{border:0;padding:0;box-shadow:none}
+.flow .lab-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.flow .lab-fields label{display:grid;gap:5px}.flow-panel label{line-height:1.5}
+.notice{color:#8a392b;font-weight:600}.toolbar{margin-top:20px}.tabs{margin:18px 0}
+.flow figure img{max-width:100%}.bar{height:15px;background:var(--shade);border-radius:3px;min-width:2px}.mean-row{display:grid;grid-template-columns:minmax(90px,1fr) 3fr 70px;gap:12px;align-items:center;margin:9px 0}.flow [hidden]{display:none!important}
+@media(max-width:580px){.steps button{flex:1 1 40%}.flow{padding-top:16px}.choices button{width:100%}.landing{padding:20px 0}}
+
+.lab>header.encabezado-institucional{background:#f7fbff;border-bottom:1px solid #c6d9e8}.lab-native-brand,.lab-native-brand small{color:#173d54}.lab>header h1 img{width:clamp(145px,20vw,200px);height:auto}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TagoLab™ · Estación R</title>
+<link rel="icon" type="image/png" href="tagolab-icono.png">
+<link rel="stylesheet" href="marcas.css">
+<link rel="stylesheet" href="tagolab.css?v=16">
+<link rel="stylesheet" href="desktop.css">
+<link rel="stylesheet" href="recorrido.css"><link rel="stylesheet" href="entrada.css"><link rel="stylesheet" href="azul.css"><link rel="stylesheet" href="oscuro.css?v=8"></head>
+<body class="lab"><div class="intro" aria-hidden="true" hidden><div class="marca"><div class="destello"><div class="orbita"></div></div><img alt="" class="capa letras izquierda" src="tagolab.png"><img alt="" class="capa letras derecha" src="tagolab.png"><img alt="" class="capa placa" src="tagolab.png"></div></div><script src="entrada.js" defer></script>
+<header class="encabezado-institucional">
+ <h1 class="header-wordmark"><img src="tagolab-cabecera.png" width="2172" height="724" alt="TagoLab™"><span class="orbita" aria-hidden="true"></span></h1>
+
+ <span class="lab-native-brand">UNNE/FCA</span>
+<div class="window-controls" role="group" aria-label="Controles de ventana">
+ <button id="lab-minimize" type="button" title="Minimizar" aria-label="Minimizar"><span class="window-icon" aria-hidden="true"></span></button>
+ <button class="lab-fullscreen" data-site-fullscreen type="button" title="Maximizar" aria-label="Maximizar"><span class="window-icon" aria-hidden="true"></span></button>
+
+ <button id="lab-exit" type="button" title="Cerrar" aria-label="Cerrar"><span class="window-icon" aria-hidden="true"></span></button>
+</div></header>
+<div class="lab-view-actions">
+ <span class="lab-native-mode">R nativo · datos locales</span>
+
+</div>
+<main class="lab-layout">
+ <section class="lab-card lab-data" aria-labelledby="lab-data">
+  <h2 id="lab-data">Datos e imágenes</h2>
+  <div class="lab-file-group">
+  <div class="import-file">
+ <div class="import-file-copy">
+  <strong>Planilla del ensayo</strong>
+  <span>Excel (.xlsx, .xls) o CSV (.csv)</span>
+ </div>
+ <label class="choose-file">
+  <span>Seleccionar archivo</span>
+  <input id="lab-file" type="file" accept=".csv,.xls,.xlsx,text/csv" aria-label="Seleccionar planilla de Excel o CSV" aria-describedby="lab-file-name">
+ </label>
+ <span id="lab-file-name" class="import-file-name" aria-live="polite">Ningún archivo seleccionado</span>
+</div>
+  <label id="lab-sheet-field" hidden>Hoja de Excel <select id="lab-sheet"></select></label>
+  <label id="lab-format-field">Formato del CSV <select id="lab-format"><option value="comma">Coma · decimal con punto</option><option value="semicolon">Punto y coma · decimal con coma</option></select></label>
+  <div class="lab-buttons"><button id="lab-load" type="button">Cargar tabla</button><button id="lab-example" type="button">Probar con datos de ejemplo</button></div>
+  <p id="lab-data-status">Esperando una tabla. La primera fila debe contener los encabezados.</p>
+  </div>
+  <div class="lab-file-group">
+  <label>Adjuntar imágenes <input id="lab-images" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+  <p id="lab-image-status">Adjuntá PNG, JPEG o WebP para previsualizarlos. El análisis guiado trabaja con los datos de la tabla.</p>
+  <details class="lab-help">
+   <summary>Cómo usar las imágenes en R</summary>
+   <p><code>imagenes</code> contiene las rutas de los archivos adjuntos en la sesión. Usá <code>print(imagenes)</code> para consultarlas. Para procesar una imagen con R hace falta un lector del formato.</p>
+   <p>Adjuntá un PNG y probá este ejemplo. El botón usa el paquete local <code>png</code>, lee el primer PNG y lo muestra con gráficos base de R.</p>
+   <pre id="lab-image-code">archivos_png &lt;- grep("\\.png$", imagenes, ignore.case=TRUE, value=TRUE)
+if (!length(archivos_png)) stop("Adjuntá primero una imagen PNG.")
+foto &lt;- png::readPNG(archivos_png[1], native=TRUE)
+alto &lt;- nrow(foto)
+ancho &lt;- ncol(foto)
+par(mar=c(1, 1, 2, 1))
+plot.new()
+plot.window(c(0, ancho), c(0, alto), asp=1)
+rasterImage(foto, 0, 0, ancho, alto)
+title("Imagen adjunta")</pre>
+   <button type="button" id="lab-image-example">Ejecutar ejemplo PNG</button>
+   <p>Para repetir el ejemplo en el editor, copiá el código después de ejecutarlo una vez. Podés seguir previsualizando JPEG y WebP en la galería.</p>
+  </details>
+  <div id="lab-gallery"></div>
+  </div>
+ </section>
+ <section class="lab-card lab-analysis" aria-labelledby="lab-analysis">
+  <h2 id="lab-analysis">Análisis estadístico</h2>
+  <form id="lab-form">
+   <div class="lab-fields">
+    <label>Variable numérica <select id="lab-response" required></select></label>
+    <label>Transformación <select id="lab-transform"><option value="">Escala original</option><option value="sqrt">Raíz de x + 0,5</option><option value="log">Log natural de x + 1</option><option value="asin">Arcoseno de raíz (proporción 0–1)</option><option value="percent">Arcoseno de raíz (porcentaje 0–100)</option></select></label>
+    <label>Tratamiento <select id="lab-treatment" required></select></label>
+    <label>Bloque <select id="lab-block"><option value="">Sin bloque</option></select></label>
+    <label>Separar por <select id="lab-stratum"><option value="">Sin separar</option></select></label>
+    <label>Prueba <select id="lab-method"><option value="anova">ANOVA</option><option value="descriptive">Descriptivos</option><option value="duncan">ANOVA y Duncan</option><option value="tukey">ANOVA y Tukey</option><option value="lsd">ANOVA y LSD de Fisher</option><option value="kruskal">Kruskal–Wallis</option><option value="factorial">ANOVA factorial A × B</option><option value="split">Parcelas divididas</option><option value="repeated">Medidas repetidas · modelo mixto</option></select></label>
+    <label id="lab-factor-field" hidden><span id="lab-factor-label">Segundo factor (B)</span> <select id="lab-factor"><option value="">Elegí una columna</option></select></label>
+    <label id="lab-plot-id-field" hidden><span id="lab-plot-id-label">Identificador de parcela principal</span> <select id="lab-plot-id"><option value="">Elegí una columna</option></select><small id="lab-unit-help"></small></label>
+    <label id="lab-unit-field">ID de unidad experimental <select id="lab-unit"></select></label>
+    <label>Nivel α <input id="lab-alpha" type="number" value="0.05" min="0.001" max="0.2" step="0.001" required></label>
+   </div>
+   <fieldset id="lab-design-checks" class="lab-design-checks">
+    <legend>Independencia y submuestras</legend>
+    <label id="lab-independence-field"><input id="lab-independent" type="checkbox"> Cada fila corresponde a una unidad experimental independiente.</label>
+    <label id="lab-aggregate-field" hidden><input id="lab-aggregate" type="checkbox"> Si hay varias submuestras de la misma unidad/celda, usar su media antes de ajustar el modelo.</label>
+    <p>Si aplicaste un tratamiento a una fila de macetas, identificá esa fila como unidad: las macetas son submuestras, no repeticiones independientes.</p>
+   </fieldset>
+   <details class="lab-batch-picker"><summary>Analizar más variables <span id="lab-batch-count"></span></summary><div id="lab-batch" role="group" aria-label="Variables adicionales"></div></details>
+   <p id="lab-assumption-note">El ANOVA incluye automáticamente Shapiro–Wilk sobre los residuos y Levene centrado en la mediana.</p>
+   <details class="lab-help">
+    <summary>Cuándo usar Tukey, Duncan o LSD</summary>
+    <ul>
+     <li><strong>Tukey.</strong> Para comparar todos los pares de medias con control del error familiar bajo los supuestos del modelo.</li>
+     <li><strong>Duncan.</strong> Es más liberal. Al comparar varios tratamientos, aumenta la probabilidad de declarar alguna diferencia por azar. Si lo usás para explorar, indicá qué prueba aplicaste.</li>
+     <li><strong>LSD de Fisher.</strong> Aquí se aplica con protección previa. Solo se ejecuta si el ANOVA del tratamiento es significativo. Con más de tres grupos, esa protección no garantiza el control fuerte del error familiar.</li>
+    </ul>
+   </details>
+   <button type="submit" id="lab-run" disabled>Ejecutar en R</button>
+  </form>
+  <details><summary>Editor de código R local</summary>
+   <p>El código manual corre con tus permisos; puede cambiar archivos y usar la red si lo programás. Ejecutá únicamente código que conozcas. Cada ejecución abre una sesión nueva y recibe la tabla y las imágenes seleccionadas.</p>
+   <label>Script de la sesión <textarea id="lab-code" rows="8" spellcheck="false">if (exists("datos")) print(head(datos))
+print(imagenes)</textarea></label>
+   <div class="lab-buttons"><button id="lab-run-code" type="button">Ejecutar código</button><button id="lab-download-code" type="button">Descargar .R para R de escritorio</button></div>
+  </details>
+  <progress id="lab-progress" aria-label="R está trabajando" hidden></progress>
+  <p id="lab-status" role="status">Motor local listo. Importá una tabla o abrí el ejemplo.</p>
+ </section>
+ <section class="lab-card lab-results" aria-labelledby="lab-results">
+  <div class="lab-result-title"><h2 id="lab-results">Resultados</h2><div class="lab-buttons"><button id="lab-download" type="button" disabled>Descargar TXT</button><button id="lab-csv" type="button" disabled>Exportar CSV</button></div></div>
+  <div id="lab-summary"></div>
+  <details id="lab-console" open><summary>Salida de R</summary><pre id="lab-output" tabindex="0">Los resultados aparecen aquí.</pre></details>
+  <section id="lab-graphics" hidden aria-labelledby="lab-graphics-title">
+   <h3 id="lab-graphics-title">Gráficos de R</h3>
+   <div id="lab-plots"></div>
+  </section>
+ </section>
+</main>
+<p class="lab-footer">TagoLab™ · Diseño experimental y análisis local con R · No envía tus datos.<br><small>© 2026 TagoLab™. Todos los derechos reservados.</small></p>
+<script src="desktop.js?v=5" defer></script>
+<script defer src="recorrido.js?v=9"></script></body>
+</html>
