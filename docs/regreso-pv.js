@@ -18,7 +18,7 @@
     if (document.querySelector("[data-pv-return]")) return;
     const link = document.createElement("a");
     link.dataset.pvReturn = "";
-    link.href = "https://proteccion-vegetal.dynamicsun6.chatgpt.site/#inicio";
+    link.href = "https://proteccionvegetal.github.io/proteccionvegetal/#inicio";
     link.target = "_top";
     link.setAttribute("aria-label","Volver al inicio de Protección Vegetal");
     link.title = "Volver al inicio de Protección Vegetal";
