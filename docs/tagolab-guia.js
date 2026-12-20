@@ -138,7 +138,7 @@
           <p>Pasos de esta sesión, sin copiar datos de tu tabla.</p>
           <ol data-tago-guide="note-list"><li>Todavía no hay acciones anotadas.</li></ol>
         </details>
-        <a class="tago-guide-reference" href="../proteccion-vegetal/terapeutica-vegetal.html" target="_blank" rel="noopener">Personaje de la portada de Terapéutica Vegetal</a>
+        <a class="tago-guide-reference" href="https://proteccionvegetal.github.io/lemarscience.github.io/proteccion-vegetal/terapeutica-vegetal.html" target="_blank" rel="noopener">Personaje de la portada de Terapéutica Vegetal</a>
       </div>
     </section></div>
     <div class="tago-guide-stage">
