@@ -24,7 +24,24 @@ class Preview(SimpleHTTPRequestHandler):
             raw=self.rfile.read(size)
             with tempfile.TemporaryDirectory() as tmp:
                 d=Path(tmp)
-                if self.path in ("/api/workbook","/api/read-sheet"):
+                if self.path == "/api/abbott":
+                    q = json.loads(raw)
+                    data, control, separator = q["Csv"], q["Control"], q["Separator"]
+                    if not isinstance(data, str) or not data.strip() or len(data.encode("utf-8")) > 4 * 1024**2:
+                        raise ValueError("Cargá una tabla CSV de hasta 4 MiB.")
+                    if not isinstance(control, str) or not control.strip() or len(control) > 120:
+                        raise ValueError("Escribí el nombre del testigo.")
+                    if separator not in ("semicolon", "comma"):
+                        raise ValueError("Elegí el separador del CSV.")
+                    (d / "abbott-input.csv").write_bytes(data.encode("utf-8"))
+                    result = run_r("abbott.R", d, control.strip(), separator)
+                    if result.returncode:
+                        raise ValueError(result.stderr.decode("utf-8", "replace").strip()[-1200:]
+                                         or "R no pudo completar el cálculo de Abbott.")
+                    chart = d / "abbott.png"
+                    out = {"Rows": read_csv(d / "abbott-output.csv")[1:],
+                           "Plot": image_url(chart, "image/png") if chart.is_file() else None}
+                elif self.path in ("/api/workbook","/api/read-sheet"):
                     ext=self.headers.get("X-LEMAR-Excel")
                     if ext not in ("xls","xlsx"): raise ValueError("Formato de Excel incorrecto.")
                     file=d/("libro."+ext); file.write_bytes(raw)
