@@ -205,6 +205,25 @@ title("Imagen adjunta")</pre>
    <section class="lab-review" aria-labelledby="lab-review-title"><h3 id="lab-review-title">Antes de ejecutar</h3><p id="lab-analysis-review">Cargá una tabla para ver la configuración del análisis.</p><p id="lab-analysis-warning" role="status" hidden></p><p id="lab-subsamples-review" class="lab-warning" role="status" hidden></p></section>
    <button type="submit" id="lab-run" disabled>Ejecutar en R</button>
   </form>
+  <details class="lab-code-panel" id="lab-abbott-panel">
+   <summary>Análisis R · Mortalidad corregida (Abbott)</summary>
+   <p>Calculá en R la mortalidad observada y la corregida por la del testigo de la misma lectura. Si hay varios ensayos, estadios o bloques con testigos propios, analizalos por separado.</p>
+   <form id="lab-abbott-form">
+    <div class="lab-fields">
+     <label>Tratamiento <select id="lab-abbott-treatment" required></select></label>
+     <label>Nombre del testigo <input id="lab-abbott-control" value="Testigo" required maxlength="120"></label>
+     <label>Lectura, día o momento <select id="lab-abbott-reading" required></select></label>
+     <label>Hora u otro detalle de la lectura (opcional) <select id="lab-abbott-detail"></select></label>
+     <label>Serie: ensayo, estadio o bloque (opcional) <select id="lab-abbott-series"></select></label>
+     <label>Vivos confirmados <select id="lab-abbott-alive" required></select></label>
+     <label>Muertos confirmados <select id="lab-abbott-dead" required></select></label>
+     <label>No encontrados (opcional) <select id="lab-abbott-missing"></select></label>
+    </div>
+    <p>Calcula automáticamente al abrir esta sección si las columnas están completas, y se actualiza al aplicar cambios a la tabla.</p>
+    <p>Usá el total de vivos. Los débiles confirmados vivos se cuentan una vez, dentro de ese total. Los no encontrados no se cuentan como muertos.</p>
+    <button id="lab-abbott-run" type="submit" disabled>Calcular Abbott en R</button>
+   </form>
+  </details>
   <details class="lab-code-panel"><summary>Editor de código R</summary>
    <label>Script de la sesión <textarea id="lab-code" rows="8" spellcheck="false">if (exists("datos")) print(head(datos))
 print(imagenes)</textarea></label>
@@ -279,8 +298,8 @@ print(imagenes)</textarea></label>
 <script src="navegacion.js?v=7"></script>
 <script src="pie-institucional.js?v=2"></script>
 <script src="tagolab-entrada.js" defer></script>
-<script src="tagolab-repro.js?v=7-trazabilidad" defer></script>
-<script src="lemarlab.js?v=26-resultados" defer></script>
+<script src="tagolab-repro.js?v=8-abbott" defer></script>
+<script src="lemarlab.js?v=27-abbott" defer></script>
 <script src="tagolab-catalogo.js?v=3-editorial" defer></script>
 <script src="tagolab-graficos.js?v=7-vigencia" defer></script>
 <script src="tagolab-sesion.js?v=1" defer></script>

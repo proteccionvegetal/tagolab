@@ -2,6 +2,7 @@
 let tagoTrace={source:null,steps:[]};
 let lastResultRecords=[];
 const resultSchemas={
+ abbott:['Serie','Lectura','Detalle de lectura','Tratamiento','Vivos','Muertos','No encontrados','Mortalidad observada (%)','Mortalidad del testigo (%)','Mortalidad corregida Abbott (%)','Estado'],
  anova:['Análisis/estrato','Fuente de variación','SC','gl','CM','F','p','Alfa'],
  mixto:['Análisis/estrato','Efecto','gl num.','gl den.','F','p','Alfa'],
  media:['Análisis/estrato','Tratamiento','Media (escala del modelo)','Letras (CLD)','Variable','Método','Alfa','DE','EE','IC inferior','IC superior','Media re-transformada','n'],
@@ -13,7 +14,7 @@ const resultSchemas={
  atipico:['Análisis/estrato','Diagnóstico','Filas de tabla','Residuo','Umbral'],
  consolidado:['Análisis/estrato','Variable','Modelo','Transformación','Efecto principal','p','Normalidad','Homogeneidad']
 };
-const resultNumeric={anova:[2,3,4,5,6,7],mixto:[2,3,4,5,6],media:[2,6,7,8,9,10,11,12],supuesto:[2,3,4,5],prueba:[2,3,4,5],descriptivo:[2,3,4],auditoria:[2],balance:[4],atipico:[3,4],consolidado:[5]};
+const resultNumeric={abbott:[4,5,6,7,8,9],anova:[2,3,4,5,6,7],mixto:[2,3,4,5,6],media:[2,6,7,8,9,10,11,12],supuesto:[2,3,4,5],prueba:[2,3,4,5],descriptivo:[2,3,4],auditoria:[2],balance:[4],atipico:[3,4],consolidado:[5]};
 let resultCsvFormat='semicolon';
 function resultCsv(type,records,format='semicolon') {
  const numeric=resultNumeric[type], head=resultSchemas[type], decimalComma=format!=='comma';
@@ -34,7 +35,7 @@ function setResultDownloads(records) {
  label.textContent='Formato del CSV (último análisis ejecutado)';
  format.append(new Option('Excel (Argentina): punto y coma, decimal con coma','semicolon'),new Option('Estándar: coma, decimal con punto','comma'));
  format.value=resultCsvFormat;format.addEventListener('change',()=>{resultCsvFormat=format.value;});label.append(format);wrap.append(label);
- for(const [type,title] of [['auditoria','CSV de auditoría de datos'],['consolidado','CSV del resumen multivariable'],['balance','CSV de balance por celda'],['atipico','CSV de posibles atípicos'],['anova','CSV de ANOVA'],['mixto','CSV de efectos fijos'],['media','CSV de medias y letras'],['supuesto','CSV de supuestos'],['prueba','CSV de pruebas'],['descriptivo','CSV de descriptivos']]) {
+ for(const [type,title] of [['abbott','CSV de mortalidad (Abbott)'],['auditoria','CSV de auditoría de datos'],['consolidado','CSV del resumen multivariable'],['balance','CSV de balance por celda'],['atipico','CSV de posibles atípicos'],['anova','CSV de ANOVA'],['mixto','CSV de efectos fijos'],['media','CSV de medias y letras'],['supuesto','CSV de supuestos'],['prueba','CSV de pruebas'],['descriptivo','CSV de descriptivos']]) {
   if(!lastResultRecords.some(r=>r[0]===type))continue;
   const option=document.createElement('button');option.type='button';option.textContent=title;
   option.onclick=()=>downloadBlob('tagolab-'+type+'.csv',new Blob([resultCsv(type,lastResultRecords,resultCsvFormat)],{type:'text/csv;charset=utf-8'}));wrap.append(option);

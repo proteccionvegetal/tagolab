@@ -35,6 +35,7 @@ get("results-empty").before(tagoResultFreshness);
 function tagoResultStaleness() {
   const snapshot=tagoResultSnapshot;
   if(!snapshot)return "";
+  if(snapshot.abbott && snapshot.abbott!==signatureAbbott())return "Cambió la configuración de Abbott. Volvé a calcular en R.";
   if(sheetEdits.size)return "Hay cambios de tabla sin aplicar. Aplicalos y volvé a ejecutar, o descartalos para recuperar los resultados.";
   if(snapshot.revision!==tableRevision)return "Cambió la tabla. Volvé a ejecutar para ver y descargar los resultados.";
   if(snapshot.signature!==null&&snapshot.signature!==guidedTagoSignature())return "Cambió la configuración del análisis. Volvé a ejecutar en R o restaurá la configuración que usaste.";
@@ -168,6 +169,7 @@ async function importTable(engine, expression, structure) {
   tableClasses = metadata.slice(1 + 2 * count);
   tableNumeric = metadata.slice(1 + count, 1 + 2 * count).map(type => type === "numeric");
   tableRows = Number(metadata[0]);
+  refreshAbbottColumns(!!structure);
   sheetPage = structure ? Math.max(0, Math.min(structure.page, Math.ceil(tableRows / sheetSize) - 1)) : 0;
   sheetEdits.clear();
   for (const id of [...choices, "factor", "plot-id", "unit-column"]) {
@@ -220,6 +222,8 @@ function syncSheetButtons() {
   const count = sheetEdits.size;
   get("sheet-export").disabled = !currentTable || !!count;
   get("run-code").disabled = taskBusy || !!count;
+  get("abbott-run").disabled = taskBusy || !currentTable || !!count;
+  scheduleAbbott();
   get("sheet-preview").classList.toggle("lab-sheet-has-pending", !!count);
   const message = count ? (count === 1 ? "Tenés 1 cambio sin aplicar. " : "Tenés " + count + " cambios sin aplicar. ") + "Aplicalos o descartalos antes de ejecutar." : "";
   if (get("sheet-pending").textContent !== message) get("sheet-pending").textContent = message;
@@ -1763,7 +1767,7 @@ function renderSummary(records) {
   const groups = new Map();
   const audits = new Map();
   for (const [type,level,...values] of records) {
-    if(type==="consolidado")continue;
+    if(type==="consolidado"||type==="abbott")continue;
     if(type==="auditoria"){
       if(!audits.has(level))audits.set(level,[]);
       audits.get(level).push(values);
@@ -1774,6 +1778,14 @@ function renderSummary(records) {
   }
   const number = value => value && Number.isFinite(Number(value)) ? formatResult.format(value) : "—";
   const meanSD = (mean, sd) => number(mean) + " ± " + number(sd);
+  const abbott=records.filter(row=>row[0]==="abbott");
+  if(abbott.length){
+    const table=resultTable(resultSchemas.abbott,abbott.map(row=>row.slice(1).map((n,i)=>
+      resultNumeric.abbott.includes(i)?(n?number(n):"—"):n)));
+    table.createCaption().textContent="Mortalidad observada y corregida (Abbott, 1925)";
+    const wrap=document.createElement("div"); wrap.style.overflowX="auto";
+    wrap.append(table);output.append(wrap,tableActions(table,"Abbott"));
+  }
   const compact=records.filter(row=>row[0]==="consolidado");
   if(compact.length){
     const t=resultTable(["Variable","Análisis/estrato","Modelo","Transformación","Efecto principal","p","Normalidad","Homogeneidad"],
@@ -1980,6 +1992,72 @@ syncRCodeOrigin();
 function selectedTagoResponses() {
   return [...new Set([get("response").value,...Array.from(get("batch").querySelectorAll(":checked"), input => input.value)])].map(Number);
 }
+const abbottColumns = {
+  treatment:["tratamiento","insecticida","curasemilla"],
+  reading:["lectura","dia","momento"],
+  detail:["hora"],
+  series:["serie","estadio","ensayo"],
+  alive:["vivos","vivos confirmados"],
+  dead:["muertos","muertos confirmados"],
+  missing:["no encontrados","no encontrado","ausentes"]
+};
+function refreshAbbottColumns(preserve=false){
+  const normalized = value=>value.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replaceAll("_"," ");
+  for(const [field, aliases] of Object.entries(abbottColumns)){
+    const select=get("abbott-"+field);
+    const previous=preserve?select.selectedOptions[0]?.textContent:null;
+    const optional=["detail","series","missing"].includes(field);
+    select.replaceChildren(new Option(optional?"Sin columna":"Elegí una columna",""));
+    tableColumns.forEach((name,i)=>select.add(new Option(name,String(i+1))));
+    const match=aliases.map(a=>tableColumns.findIndex(name=>normalized(name)===a)).find(i=>i>=0);
+    if(match!==undefined && field!=="series") select.value=String(match+1);
+    if(field==="detail" && normalized(tableColumns[Number(get("abbott-reading").value)-1]??"")==="lectura")select.value="";
+    if(previous!==null){const index=tableColumns.indexOf(previous);if(index>=0)select.value=String(index+1);}
+
+  }
+}
+function signatureAbbott(){
+  return JSON.stringify([...Object.keys(abbottColumns),"control"].map(name=>get("abbott-"+name).value.trim()));
+}
+let abbottTimer,abbottAttempt="";
+function scheduleAbbott(){
+  clearTimeout(abbottTimer);
+  if(!get("abbott-panel").open||taskBusy||!currentTable||sheetEdits.size)return;
+  abbottTimer=setTimeout(()=>executeAbbott(false),240);
+}
+for(const event of ["input","change"]) get("abbott-form").addEventListener(event,()=>{
+  syncTagoResultFreshness();scheduleAbbott();
+});
+get("abbott-panel").addEventListener("toggle",scheduleAbbott);
+get("abbott-form").onsubmit=event=>{event.preventDefault();executeAbbott(true);};
+function executeAbbott(manual){
+  if(taskBusy||!currentTable||sheetEdits.size||(!manual&&!get("abbott-panel").open))return;
+  const selection=signatureAbbott();
+  const [tr,lectura,detalle,serie,vivos,muertos,ausentes,testigo]=JSON.parse(selection);
+  const required=[tr,lectura,vivos,muertos].map(Number);
+  const chosen=[...required,...[detalle,serie,ausentes].filter(Boolean).map(Number)];
+  if(!testigo||!chosen.every(i=>Number.isSafeInteger(i)&&i>=1&&i<=tableColumns.length)||new Set(chosen).size!==chosen.length){
+    if(manual)get("status").textContent="Elegí columnas distintas para Abbott y escribí el nombre del testigo.";
+    return;
+  }
+  const fingerprint=tableRevision+":"+selection;
+  if(!manual&&abbottAttempt===fingerprint)return;
+  abbottAttempt=fingerprint;
+  task("Calculando la mortalidad de Abbott en R.",async engine=>{
+    const response=await fetch(new URL("abbott.R?v=1",document.baseURI));
+    if(!response.ok)throw new Error("No se pudo cargar el script R de Abbott.");
+    const source=await response.text();
+    const script="local({\n"+source+"\ntabla_abbott <- tagolab_abbott(datos,"+
+      [tr,lectura,vivos,muertos,rString(testigo),Number(detalle),Number(serie),Number(ausentes)].join(",")+
+      ")\ntagolab_emitir_abbott(tabla_abbott)\ntagolab_graficar_abbott(tabla_abbott)\n})";
+    invalidateTagoPlot();
+    get("code").value=script;
+    syncRCodeOrigin();
+    await evaluate(engine,script,false,false,null,["Análisis: mortalidad corregida de Abbott; testigo: "+testigo],true);
+    tagoResultSnapshot.abbott=selection;
+    syncTagoResultFreshness();
+  });
+};
 get("form").onsubmit = event => {
   event.preventDefault();
   task("Ejecutando el análisis…", async engine => {
