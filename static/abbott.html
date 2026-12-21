@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TagoLab™ · Mortalidad corregida</title>
+<link rel="icon" href="tagolab-icono.png">
+<link rel="stylesheet" href="tagolab.css">
+<link rel="stylesheet" href="desktop.css">
+<link rel="stylesheet" href="recorrido.css">
+<link rel="stylesheet" href="azul.css">
+<link rel="stylesheet" href="oscuro.css">
+<script src="abbott.js" defer></script>
+</head>
+<body class="lab">
+<main class="flow">
+<p><a href="index.html?sin-intro">← Inicio de TagoLab</a></p>
+<section class="flow-panel">
+<h1>Mortalidad corregida (Abbott)</h1>
+<p>Compará cada tratamiento con el testigo de la misma lectura. Las repeticiones se suman antes de calcular el porcentaje. Contá únicamente los individuos con estado conocido al momento de la lectura. Los no encontrados no se cuentan como muertos.</p>
+<p><code>Abbott (%) = 100 × (mortalidad del tratamiento − mortalidad del testigo) / (100 − mortalidad del testigo)</code></p>
+<form id="abbott-form">
+<div class="lab-fields">
+<label>Nombre del testigo <input name="control" value="Testigo" maxlength="120" required></label>
+<label>Archivo CSV <input name="file" type="file" accept=".csv,.txt,text/csv"></label>
+<label>Separador del CSV <select name="separator"><option value="semicolon">Punto y coma</option><option value="comma">Coma</option></select></label>
+</div>
+<p>Columnas <code>lectura, tratamiento, muertos, vivos</code>. Poné las lecturas en el orden en que querés verlas en la gráfica.</p>
+<button type="button" id="abbott-example">Cargar ejemplo</button>
+<label for="abbott-input">Editar o pegar la tabla</label>
+<textarea id="abbott-input" rows="8" style="width:100%;box-sizing:border-box" spellcheck="false" placeholder="lectura;tratamiento;muertos;vivos"></textarea>
+<button class="primary" type="submit">Calcular y graficar con R</button>
+</form>
+<p id="abbott-status" role="status" aria-live="polite"></p>
+</section>
+<section class="flow-panel" id="abbott-results" hidden>
+<h2>Resultados</h2>
+<figure id="abbott-figure" hidden><img id="abbott-chart" alt="Mortalidad corregida por lectura y tratamiento"></figure>
+<div class="toolbar"><button id="abbott-csv">Descargar tabla CSV</button> <button id="abbott-png" hidden>Descargar gráfica PNG</button></div>
+<div class="scrolltable" id="abbott-table"></div>
+</section>
+</main>
+</body>
+</html>
